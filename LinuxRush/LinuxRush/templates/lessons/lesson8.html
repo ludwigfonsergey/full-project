@@ -1,0 +1,132 @@
+<div style="background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.3); border-radius: 15px; padding: 1.5rem; margin: 0 0 1.5rem;">
+    <h4 style="color: var(--star); margin: 0 0 0.75rem;">🎯 Цель урока</h4>
+    <p style="color: rgba(255,255,255,0.9); margin: 0;"><strong>Скрипт</strong> — это обычный текстовый файл, внутри которого записаны команды. Запустил его один раз — и все команды выполнились по очереди. Это как чек-лист для автопилота. Сегодня ты создашь свой первый скрипт: <strong>создашь файл</strong>, <strong>разрешишь его запускать</strong>, <strong>выведешь приветствие</strong>, <strong>сохранишь имя</strong> и научишься <strong>спрашивать пользователя</strong>.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 1.5rem;">🤖 Простым языком: зачем нужны скрипты</h4>
+<p>Представь, что каждое утро тебе нужно выполнить одни и те же 10 действий: включить приборы, проверить топливо, доложить о готовности. Набирать их вручную каждый раз — долго и можно ошибиться. А если записать все 10 команд в один файл и один раз его запустить? Это и есть <strong>скрипт</strong>.</p>
+<p>Скрипты — это маленькие программы, которые пишутся обычным текстом и выполняют команды Linux друг за другом. Внутри могут быть <strong>переменные</strong> (чтобы хранить данные), <strong>условия</strong> («если топливо ниже 10% — предупредить»), <strong>циклы</strong> («повторить для каждого файла») и <strong>функции</strong> (готовые кусочки кода). На курсе мы начнём с самого простого: создать скрипт, сделать его запускаемым и добавить туда первые команды.</p>
+
+<div style="background: linear-gradient(145deg, #0a0a1f, #14142a); padding: 1.5rem; border-radius: 20px; margin: 1.5rem 0; border: 1px solid rgba(0,255,0,0.3);">
+    <h5 style="color: #00ff9d; margin: 0 0 0.75rem;">📜 Как выглядит самый простой скрипт</h5>
+    <div style="background: #0a0a0a; border-radius: 10px; padding: 15px;">
+        <pre style="color: #00ff00; margin: 0; font-size: 0.95rem;">#!/bin/bash
+# Это комментарий: компьютер его игнорирует
+
+echo "Привет, космос!"</pre>
+    </div>
+    <ul style="margin: 1rem 0 0; color: rgba(255,255,255,0.9);">
+        <li>Первая строка <code>#!/bin/bash</code> — это <strong>shebang</strong>: «подсказка», какой программой запускать скрипт.</li>
+        <li>Строки, начинающиеся с <code>#</code>, — <strong>комментарии</strong>: их пишут для людей, система их пропускает.</li>
+        <li>Остальные строки — обычные команды, которые ты уже знаешь.</li>
+    </ul>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🗂️ Словарик: термины урока</h4>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 1rem 0;">
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Скрипт</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Текстовый файл с командами, которые выполняются по очереди. «Чек-лист автопилота».</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Shebang</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Первая строка скрипта <code>#!/bin/bash</code>. Говорит системе, какая программа будет выполнять этот скрипт.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Комментарий</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Строка после <code>#</code>. Пишется для людей и игнорируется компьютером. Помогает вспомнить, что делает код.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Переменная</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Ячейка» с именем, в которой хранится значение. Запись <code>пилот="космонавт"</code> кладёт текст «космонавт» в ячейку «пилот». Читается через знак <code>$</code>: <code>echo $пилот</code>.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Исполняемый файл</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Файл, который система разрешает запускать как программу. Право запуска даёт команда <code>chmod +x файл</code>.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">read</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Команда, которая останавливает скрипт, ждёт, пока пользователь что-то введёт, и сохраняет ввод в переменную: <code>read имя</code>.</p>
+    </div>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🚀 Команды для миссии</h4>
+<p>Пять шагов до первого работающего скрипта:</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1.5rem 0;">
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">touch — «создай файл скрипта»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Создаёт пустой файл. Расширение <code>.sh</code> не обязательно, но по нему сразу видно, что это скрипт.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>touch mission.sh</code> — создать файл скрипта
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">chmod +x — «разреши запуск»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Буквально: <em>change mode</em>, +<code>x</code> — добавить право <em>execute</em> (запуск). Без этого система не даст запустить скрипт.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>chmod +x mission.sh</code> — сделать скрипт исполняемым
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--alien); margin: 0 0 0.5rem;">echo — «выведи приветствие»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Знакомая команда вывода текста. Внутри скрипта она будет «сообщать» пользователю, что происходит.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>echo "Привет, космос!"</code> — вывести сообщение
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--rocket); margin: 0 0 0.5rem;">пилот="космонавт" — «сохрани имя»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Объявление переменной. Обрати внимание: <strong>пробелов вокруг «=» быть не должно!</strong> Именно поэтому команда и выглядит странно.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>пилот="космонавт"</code> — положить текст в переменную<br>
+            <code>echo $пилот</code> — вывести значение переменной
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--star); margin: 0 0 0.5rem;">read — «спроси пользователя»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Скрипт остановится, подождёт, пока пользователь введёт текст и нажмёт Enter, и сохранит ввод в переменную. После этого значение можно вывести через <code>echo $имя</code>.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>read имя</code> — прочитать ввод в переменную «имя»<br>
+            <span style="color: rgba(255,255,255,0.55);">Введите значение для переменной: Иван<br></span>
+            <span style="color: rgba(255,255,255,0.85);">Введено: Иван</span>
+        </div>
+    </div>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin: 1.5rem 0;">
+    <h5 style="color: var(--star); margin: 0 0 0.5rem;"><i class="fas fa-info-circle"></i> Как запустить готовый скрипт</h5>
+    <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; margin-top: 10px;">
+        <code>./mission.sh</code> — запустить из текущей папки (точка впереди — «из этой папки»)<br>
+        <code>bash mission.sh</code> — запустить через интерпретатор bash
+    </div>
+    <p style="margin: 0.75rem 0 0;">Точка-слеш <code>./</code> нужна, чтобы система искала скрипт в текущей папке, а не среди системных программ.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-lightbulb"></i> Космический совет</h5>
+    <p style="margin: 0;">Скрипт обычно редактируют в текстовом редакторе (например, <code>nano</code> — простой редактор прямо в терминале: <code>nano mission.sh</code>). Но в этом уроке хватит и команд, которые ты уже знаешь. Главное — привыкнуть к мысли: <strong>скрипт — это просто файл с командами</strong>.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-info-circle"></i> Итоги урока</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Скрипт — текстовый файл с командами, которые выполняются по очереди.</li>
+        <li>Начинается с <code>#!/bin/bash</code> (shebang), комментарии — после <code>#</code>.</li>
+        <li><code>chmod +x файл</code> даёт право запуска, <code>./файл</code> — запускает.</li>
+        <li>Переменные хранят данные: записывают без пробелов (<code>x="значение"</code>), читают через <code>$</code>.</li>
+        <li><code>read</code> спрашивает пользователя, <code>echo</code> сообщает.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--star); margin: 0 0 0.75rem;"><i class="fas fa-question-circle"></i> Проверь себя</h5>
+    <ol style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Что такое скрипт и зачем он нужен?</li>
+        <li>Что делает первая строка <code>#!/bin/bash</code>?</li>
+        <li>Как сделать файл исполняемым?</li>
+        <li>Почему в записи <code>пилот="космонавт"</code> нельзя ставить пробелы?</li>
+        <li>Что делает команда <code>read имя</code>?</li>
+    </ol>
+</div>

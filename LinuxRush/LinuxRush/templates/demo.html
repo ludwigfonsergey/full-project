@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демо-терминал - LinuxRush</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/xp.css" rel="stylesheet">
+    <style>
+        :root {
+            --space: #0f0f23;
+            --nebula: #1a1a2e;
+            --star: #ffd700;
+            --planet: #4e54c8;
+            --comet: #00f2fe;
+            --rocket: #ff6b35;
+            --alien: #7c3aed;
+            --cosmic: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --galaxy: linear-gradient(135deg, #0c0c2b 0%, #1a1a3e 50%, #2d2d5a 100%);
+            --terminal-bg: #0a0a12;
+            --terminal-text: #00ff9d;
+            --success: #00ff9d;
+            --error: #ff4d4d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #ffffff;
+            background: var(--space);
+            overflow-x: hidden;
+        }
+
+        .space-bg {
+            background: var(--galaxy);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .space-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 242, 254, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .navbar {
+            background: rgba(15, 15, 35, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--star) !important;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .logo-rocket {
+            color: var(--rocket);
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
+        }
+
+        /* Герой */
+        .hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        .demo-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Терминал */
+        .terminal-container {
+            background: var(--terminal-bg);
+            border: 2px solid var(--terminal-text);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.2);
+        }
+
+        .terminal-header {
+            background: rgba(0, 255, 157, 0.1);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--terminal-text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .terminal-title {
+            font-family: 'Orbitron', monospace;
+            color: var(--terminal-text);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27ca3f; }
+
+        .terminal-body {
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: var(--terminal-text);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-height: 420px;
+            overflow-y: auto;
+        }
+
+        .terminal-line {
+            margin-bottom: 8px;
+            word-wrap: break-word;
+        }
+
+        .terminal-prompt {
+            color: var(--terminal-text);
+            font-weight: bold;
+        }
+
+        .terminal-command {
+            color: #ffffff;
+        }
+
+        .terminal-output {
+            color: #a6ffd6;
+            margin-left: 20px;
+            white-space: pre-wrap;
+        }
+
+        .terminal-error {
+            color: var(--error);
+            margin-left: 20px;
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            caret-color: var(--terminal-text);
+        }
+
+        /* Подсказки */
+        .hint-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .hint-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hint-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hint-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hint-list code {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--comet);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-space {
+            background: linear-gradient(45deg, var(--rocket), var(--alien));
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+            text-align: center;
+        }
+
+        .btn-space:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+            color: white;
+        }
+
+        .btn-outline-space {
+            border: 2px solid var(--comet);
+            color: var(--comet);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline-space:hover {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: var(--star);
+            color: var(--star);
+            transform: translateY(-3px);
+        }
+
+        .demo-cta {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .demo-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-rocket logo-rocket me-2"></i>
+                LinuxRush
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <a href="/dashboard/" class="xp-widget" title="Космические очки: уровень и прогресс до следующего">
+                    <span class="xp-level">LVL <b id="xp-level">1</b></span>
+                    <i class="fas fa-star xp-star"></i>
+                    <span class="xp-value" id="xp-total">0</span>
+                    <span class="xp-bar-wrap"><span class="xp-bar-fill" id="xp-bar-fill"></span></span>
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="/lessons/" class="btn btn-space" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="fas fa-rocket me-1"></i>Уроки
+                    </a>
+                {% else %}
+                    <a href="/register/" class="btn btn-space" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="fas fa-user-plus me-1"></i>Регистрация
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero space-bg">
+        <div class="stars" id="stars"></div>
+        <div class="container position-relative" style="z-index: 2;">
+            <h1 class="demo-title">Демо-терминал</h1>
+            <p>
+                Это <strong>терминал</strong> — окно, в которое вводят команды текстом.
+                Именно в нём выполняют задания на уроках LinuxRush. Попробуй несколько простых команд ниже.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <span class="terminal-title">
+                                <i class="fas fa-terminal"></i>
+                                космонавт@astra: ~
+                            </span>
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">космонавт@astra:~$</span>
+                                <span class="terminal-command">welcome --demo</span>
+                            </div>
+                            <div class="terminal-line terminal-output">🚀 Это учебный терминал LinuxRush.</div>
+                            <div class="terminal-line terminal-output">Набери команду и нажми Enter. Подсказка: введи <code style="color:#ffd700;">help</code></div>
+                            <div class="terminal-input-line" id="terminal-input-line">
+                                <span class="terminal-prompt">космонавт@astra:~$</span>
+                                <input type="text" class="terminal-input" id="terminal-input" autofocus autocomplete="off" spellcheck="false">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hint-card">
+                        <h5 class="mb-3" style="font-family: 'Orbitron', sans-serif; color: var(--comet);">
+                            <i class="fas fa-lightbulb me-2"></i>Что попробовать
+                        </h5>
+                        <ul class="hint-list">
+                            <li><code>help</code> <span>— список доступных команд</span></li>
+                            <li><code>whoami</code> <span>— кто ты в системе</span></li>
+                            <li><code>pwd</code> <span>— где ты сейчас находишься</span></li>
+                            <li><code>ls</code> <span>— что лежит в текущей папке</span></li>
+                            <li><code>echo Привет!</code> <span>— вывести текст на экран</span></li>
+                            <li><code>uname -a</code> <span>— информация о системе</span></li>
+                            <li><code>date</code> <span>— текущая дата и время</span></li>
+                            <li><code>clear</code> <span>— очистить терминал</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-cta" id="demo-cta">
+        <div class="container">
+            <h2 class="demo-title" style="font-size: 2.2rem;">Понравилось?</h2>
+            <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; max-width: 650px; margin: 0 auto 2rem;">
+                В полной версии тебя ждут <strong>9 уроков</strong> с заданиями в терминале,
+                система уровней и достижений. Прогресс сохраняется автоматически. Начни своё космическое путешествие уже сейчас!
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                {% if user.is_authenticated %}
+                    <a href="/lessons/" class="btn btn-space">
+                        <i class="fas fa-rocket me-2"></i>Перейти к урокам
+                    </a>
+                {% else %}
+                    <a href="/register/" class="btn btn-space">
+                        <i class="fas fa-user-plus me-2"></i>Зарегистрироваться
+                    </a>
+                    <a href="/login/" class="btn btn-outline-space">
+                        <i class="fas fa-sign-in-alt me-2"></i>Войти
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/xp.js"></script>
+    <script>
+        function createStars() {
+            const stars = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 2 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                stars.appendChild(star);
+            }
+        }
+
+        function printTerminalOutput(html, cls) {
+            const terminalBody = document.getElementById('terminal-body');
+            const out = document.createElement('div');
+            out.className = cls || 'terminal-output';
+            out.innerHTML = html;
+            terminalBody.insertBefore(out, document.getElementById('terminal-input-line'));
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        const HELP_TEXT =
+            'Доступные команды:\n' +
+            '  whoami   - имя пользователя\n' +
+            '  pwd      - текущая папка\n' +
+            '  ls       - содержимое папки\n' +
+            '  echo <текст> - вывести текст\n' +
+            '  uname    - название системы\n' +
+            '  uname -a - подробная информация о системе\n' +
+            '  date     - текущая дата и время\n' +
+            '  clear    - очистить терминал\n' +
+            '  help     - этот список';
+
+        function executeCommand(raw) {
+            const command = raw.trim();
+            if (!command) return;
+
+            printTerminalOutput(
+                '<span class="terminal-prompt">космонавт@astra:~$</span> <span class="terminal-command">' + escapeHtml(command) + '</span>'
+            );
+
+            const lower = command.toLowerCase();
+            let response = null;
+
+            if (lower === 'help') {
+                response = HELP_TEXT;
+            } else if (lower === 'whoami') {
+                response = 'космонавт';
+            } else if (lower === 'pwd') {
+                response = '/home/космонавт';
+            } else if (lower === 'ls') {
+                response = 'загрузки';
+            } else if (lower === 'uname') {
+                response = 'Linux';
+            } else if (lower.startsWith('uname ')) {
+                response = 'Linux astra-корабль 5.10.0-astra.1-amd64 #1 SMP x86_64 GNU/Linux';
+            } else if (lower === 'date') {
+                response = new Date().toLocaleString('ru-RU');
+            } else if (lower.startsWith('echo ')) {
+                response = command.slice(5).replace(/["']/g, '');
+            } else if (lower === 'clear') {
+                const terminalBody = document.getElementById('terminal-body');
+                const inputLine = document.getElementById('terminal-input-line');
+                terminalBody.innerHTML = '';
+                terminalBody.appendChild(inputLine);
+                return;
+            }
+
+            if (response === null) {
+                printTerminalOutput(
+                    '❌ Команда не найдена: ' + escapeHtml(command) + ". Введите 'help' для списка команд.",
+                    'terminal-error'
+                );
+                return;
+            }
+
+            printTerminalOutput(escapeHtml(response));
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            XpSystem.init();
+
+            const input = document.getElementById('terminal-input');
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const value = input.value;
+                    input.value = '';
+                    executeCommand(value);
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('a, button, input, textarea, select')) return;
+                input.focus({ preventScroll: true });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<div style="background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.3); border-radius: 15px; padding: 1.5rem; margin: 0 0 1.5rem;">
+    <h4 style="color: var(--star); margin: 0 0 0.75rem;">🎯 Цель урока</h4>
+    <p style="color: rgba(255,255,255,0.9); margin: 0;"><strong>База данных</strong> — это «бортовой журнал» корабля: место, где аккуратно хранятся данные, например список космонавтов. <strong>SQLite</strong> хранит всю базу в одном файле и не требует сервера. <strong>SQL</strong> — язык, на котором ты отдаёшь базе команды. Сегодня ты создашь свою первую базу: <strong>откроешь файл базы</strong>, <strong>создашь таблицу</strong>, <strong>добавишь запись</strong>, <strong>выведешь её</strong> и <strong>обновишь данные</strong>.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 1.5rem;">🗄️ Простым языком: что такое база данных</h4>
+<p>Когда данных много — сотни космонавтов, тысячи полётов — хранить их в отдельных файлах неудобно. На помощь приходит <strong>база данных</strong>: это хранилище, где данные лежат организованно, как в большой таблице Excel, и к ним можно быстро задавать вопросы: «покажи всех, кто старше 30», «сколько всего миссий», «кто летал в прошлом году».</p>
+<p>Внутри базы данные лежат в <strong>таблицах</strong>. Таблица — это как лист в Excel: сверху — названия <strong>столбцов</strong> (имя, должность, возраст), ниже — <strong>строки</strong>, каждая со своим человеком или объектом. А <strong>SQL</strong> — это простой язык, на котором ты общаешься с базой: <code>SELECT</code> — «покажи», <code>INSERT</code> — «добавь», <code>UPDATE</code> — «измени», <code>DELETE</code> — «удали».</p>
+
+<div style="background: linear-gradient(145deg, #0a0a1f, #14142a); padding: 1.5rem; border-radius: 20px; margin: 1.5rem 0; border: 1px solid rgba(0,242,254,0.3);">
+    <h5 style="color: var(--comet); margin: 0 0 0.75rem;">📚 Почему именно SQLite</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li><strong>Вся база — один файл</strong> (например, <code>space.db</code>). Перенёс файл — перенёс базу.</li>
+        <li><strong>Не нужен сервер</strong>: не надо ничего устанавливать и запускать отдельную службу.</li>
+        <li>Используется повсюду: в телефонах, браузерах, многих программах — и в Django по умолчанию.</li>
+        <li>Отлично подходит для обучения SQL: те же команды работают и в «взрослых» базах.</li>
+    </ul>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🗂️ Словарик: термины урока</h4>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 1rem 0;">
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">База данных</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Организованное хранилище данных, с которым можно быстро работать. «Бортовой журнал» с таблицами.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Таблица</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Хранилище однотипных записей, как лист в Excel: столбцы задают поля, строки — сами записи.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Столбец / строка</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Столбец — «поле» (имя, возраст). Строка — одна запись (один конкретный космонавт).</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">SQL</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Язык запросов к базе. Главные слова: <code>SELECT</code> (показать), <code>INSERT</code> (добавить), <code>UPDATE</code> (изменить), <code>DELETE</code> (удалить), <code>CREATE</code> (создать).</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Запрос</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Вопрос» к базе на языке SQL. Ответ — таблица с данными, которые подошли под условие.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">PRIMARY KEY</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Главное поле» строки — уникальный номер, по которому база отличает записи друг от друга. Чаще всего это <code>id</code>.</p>
+    </div>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🚀 Команды для миссии</h4>
+<p>Все команды выполняются внутри программы <code>sqlite3</code> (после того, как ты её открыл). Разберём каждый шаг:</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1.5rem 0;">
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">sqlite3 space.db — «открой базу»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Открывает базу из файла <code>space.db</code>. Если такого файла ещё нет — создаёт его. После этого ты окажешься внутри программы: приглашение сменится на <code>sqlite&gt;</code>.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>sqlite3 space.db</code> — создать/открыть базу
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">CREATE TABLE — «создай таблицу»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Создаёт «лист» с указанными столбцами. Например: <code>CREATE TABLE космонавты (имя TEXT, должность TEXT)</code> — таблица с двумя текстовыми полями. Команда заканчивается точкой с запятой <code>;</code> — это важно!</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>CREATE TABLE космонавты (имя TEXT, должность TEXT);</code>
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">INSERT INTO — «добавь запись»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Добавляет новую строку. После <code>INSERT INTO космонавты</code> перечисляешь поля, а после <code>VALUES</code> — сами значения в том же порядке.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>INSERT INTO космонавты (имя, должность) VALUES ('Иван', 'Капитан');</code>
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">SELECT * — «покажи всё»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Выводит данные из таблицы. Звёздочка <code>*</code> означает «все столбцы». <code>SELECT * FROM космонавты</code> — «покажи все записи из таблицы космонавты».</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>SELECT * FROM космонавты;</code> — все записи и все столбцы
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--rocket); margin: 0 0 0.5rem;">UPDATE — «измени данные»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Меняет значения в строках. <code>SET поле = новое значение</code> задаёт, что меняем, а <code>WHERE</code> — какие именно строки. <strong>Не забывай WHERE</strong> — без него обновятся все строки!</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>UPDATE космонавты SET должность = 'Бортинженер' WHERE имя = 'Иван';</code>
+        </div>
+    </div>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin: 1.5rem 0;">
+    <h5 style="color: var(--star); margin: 0 0 0.5rem;"><i class="fas fa-exclamation-triangle"></i> Три правила новичка</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Каждая SQL-команда заканчивается точкой с запятой <code>;</code>.</li>
+        <li>Текст в значениях пишется в кавычках: <code>'Капитан'</code>.</li>
+        <li>В <code>UPDATE</code> и <code>DELETE</code> всегда указывай <code>WHERE</code>, иначе изменишь/удалишь всю таблицу.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-lightbulb"></i> Космический совет</h5>
+    <p style="margin: 0;">Полезные служебные команды sqlite: <code>.tables</code> — показать список таблиц, <code>.schema космонавты</code> — показать структуру таблицы, <code>.exit</code> — выйти. Начни со слова <code>.tables</code> — увидишь, что в твоей базе есть.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-info-circle"></i> Итоги урока</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>База данных хранит данные в таблицах; SQLite — вся база в одном файле.</li>
+        <li>SQL-команды: <code>CREATE</code> — создать, <code>INSERT</code> — добавить, <code>SELECT</code> — показать, <code>UPDATE</code> — изменить, <code>DELETE</code> — удалить.</li>
+        <li>Строка — запись, столбец — поле; <code>*</code> значит «все столбцы».</li>
+        <li>Команды заканчиваются <code>;</code>, а в <code>UPDATE</code> и <code>DELETE</code> нужен <code>WHERE</code>.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--star); margin: 0 0 0.75rem;"><i class="fas fa-question-circle"></i> Проверь себя</h5>
+    <ol style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Что такое база данных и таблица?</li>
+        <li>Что означает <code>*</code> в запросе <code>SELECT * FROM космонавты</code>?</li>
+        <li>Как добавить новую запись в таблицу?</li>
+        <li>Зачем в <code>UPDATE</code> нужен <code>WHERE</code>?</li>
+        <li>Почему команды заканчиваются точкой с запятой?</li>
+    </ol>
+</div>

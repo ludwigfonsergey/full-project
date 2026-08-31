@@ -1,0 +1,119 @@
+<div style="background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.3); border-radius: 15px; padding: 1.5rem; margin: 0 0 1.5rem;">
+    <h4 style="color: var(--star); margin: 0 0 0.75rem;">🎯 Цель урока</h4>
+    <p style="color: rgba(255,255,255,0.9); margin: 0;">Файловая система — это «карта корабля»: все файлы и папки хранятся в одной огромной структуре, похожей на дерево. Сегодня ты узнаешь, <strong>как устроено это дерево</strong>, научишься <strong>создавать файлы</strong>, <strong>копировать их в другие папки</strong> и <strong>находить нужный файл</strong>, даже если забыл, куда положил.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 1.5rem;">🌳 Простым языком: как устроена файловая система</h4>
+<p>Представь шкаф в каюте капитана. У шкафа есть полки, внутри полок — коробки, в коробках — вещи. В Linux всё устроено похоже, но с одним важным отличием: <strong>всего один «шкаф» на весь корабль</strong>. У него нет отдельных дисков «C» и «D», как в Windows. Всё начинается с <strong>корня</strong> — главной папки с именем <code>/</code>. Внутри неё лежат папки, внутри них — другие папки, а в них — файлы.</p>
+<p>Эта структура называется <strong>файловой системой</strong>. Хотя папок очень много, каждая из них имеет своё строгое назначение, и это удобно: системные файлы — в одном месте, настройки — в другом, личные файлы пользователей — в третьем. Если ты будешь знать, что где лежит, тебе будет гораздо легче чинить и настраивать систему.</p>
+
+<div style="background: linear-gradient(145deg, #0a0a1f, #14142a); padding: 1.5rem; border-radius: 20px; margin: 1.5rem 0; border: 1px solid rgba(0,242,254,0.3);">
+    <h5 style="color: var(--comet); margin: 0 0 0.75rem;">🗂️ Главные папки и зачем они нужны</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9); font-size: 0.95rem;">
+        <li><code>/</code> — <strong>корень</strong>: самая главная папка, в которой лежат все остальные.</li>
+        <li><code>/home</code> — <strong>личные каюты</strong>: папки всех пользователей (твоя — <code>/home/космонавт</code>).</li>
+        <li><code>/etc</code> — <strong>настройки</strong>: файлы конфигурации системы и программ.</li>
+        <li><code>/bin</code>, <code>/usr/bin</code> — <strong>инструменты</strong>: сами команды и программы (<code>ls</code>, <code>mkdir</code> и другие).</li>
+        <li><code>/tmp</code> — <strong>временный груз</strong>: временные файлы, которые удаляются после перезагрузки.</li>
+        <li><code>/var/log</code> — <strong>бортовой журнал</strong>: записи-логи о событиях системы.</li>
+    </ul>
+    <p style="margin: 0.75rem 0 0; color: rgba(255,255,255,0.7); font-size: 0.9rem;">Запоминать все папки сразу не нужно — достаточно знать основные. Остальное придёт с практикой.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🗂️ Словарик: термины урока</h4>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 1rem 0;">
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Файл</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Отдельный «предмет» с данными: документ, картинка, программа. У файла есть имя и тип (обычно по расширению: <code>.txt</code>, <code>.png</code>).</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Папка (директория)</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Коробка» для файлов и других папок. Может быть пустой или содержать сколько угодно предметов.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Корень (<code>/</code>)</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Самая верхняя папка файловой системы. От неё «растёт» всё дерево папок.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Путь</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Адрес» папки или файла. <strong>Абсолютный путь</strong> начинается с корня: <code>/home/космонавт</code>. <strong>Относительный</strong> считается от текущей папки.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Точка <code>.</code> и две точки <code>..</code></h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Специальные обозначения: <code>.</code> — «текущая папка», <code>..</code> — «папка уровнем выше». Встречаются во многих командах, например <code>find .</code> — «ищи от текущей папки».</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Расширение файла</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Конец имени после точки: <code>.txt</code>, <code>.jpg</code>. Подсказывает, что это за файл. В Linux это не обязательное правило, но так удобнее.</p>
+    </div>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🚀 Команды для миссии</h4>
+<p>В этом уроке ты поработаешь с файлами и папками. Вот 5 команд, которые понадобятся:</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1.5rem 0;">
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">ls / — «что в корне?»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Список папок в корне системы. Аргумент <code>/</code> указывает, что смотреть нужно именно корень, а не текущую папку.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>ls /</code> — содержимое корневой папки
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">touch — «создай файл»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Создаёт пустой файл с указанным именем. Если файл уже есть — просто обновляет время его изменения.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>touch отчёт.txt</code> — создать пустой файл «отчёт.txt»
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--alien); margin: 0 0 0.5rem;">cp — «скопируй»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">От <em>copy</em> — копировать. Делает копию файла: первый аргумент — что копируем, второй — куда.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>cp отчёт.txt документы</code> — скопировать файл в папку «документы»<br>
+            <code>cp -r папка копия</code> — скопировать папку целиком
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--rocket); margin: 0 0 0.5rem;">find — «найди файл»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Ищет файлы по имени и другим признакам. <code>find . -name отчёт</code> означает: «ищи начиная с текущей папки (<code>.</code>) файл, в имени которого есть „отчёт"».</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>find . -name отчёт</code> — искать в текущей папке<br>
+            <code>find / -name "*.txt"</code> — искать по всей системе
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--star); margin: 0 0 0.5rem;">mkdir — «создай папку»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Ты уже встречал её в уроке 2. Напоминание: создаёт новую пустую папку.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>mkdir документы</code> — создать папку «документы»
+        </div>
+    </div>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-lightbulb"></i> Космический совет</h5>
+    <p style="margin: 0;">Хочешь проверить, скопировался ли файл? Выполни <code>ls документы</code> и посмотри список — ты сразу увидишь, что файл на месте. А чтобы «разложить» файлы по полочкам, пригодится команда <code>mv</code> (от <em>move</em>) — она перемещает или переименовывает файл: <code>mv отчёт.txt документы</code>.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-info-circle"></i> Итоги урока</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Файловая система Linux — одно «дерево» от корня <code>/</code>; отдельных дисков, как в Windows, нет.</li>
+        <li>У каждой главной папки своё назначение: <code>/home</code> — пользователи, <code>/etc</code> — настройки, <code>/tmp</code> — временное.</li>
+        <li><code>touch</code> создаёт файл, <code>cp</code> копирует, <code>mkdir</code> создаёт папку, <code>find</code> ищет.</li>
+        <li><code>.</code> — текущая папка, <code>..</code> — папка уровнем выше.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--star); margin: 0 0 0.75rem;"><i class="fas fa-question-circle"></i> Проверь себя</h5>
+    <ol style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>С какой папки начинается вся файловая система?</li>
+        <li>Чем папка отличается от файла?</li>
+        <li>Что означает <code>.</code> в команде <code>find .</code>?</li>
+        <li>Как создать пустой файл? Как скопировать его в другую папку?</li>
+        <li>Где лежат личные файлы пользователей?</li>
+    </ol>
+</div>

@@ -1,0 +1,145 @@
+<div style="background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.3); border-radius: 15px; padding: 1.5rem; margin: 0 0 1.5rem;">
+    <h4 style="color: var(--star); margin: 0 0 0.75rem;">🎯 Цель урока</h4>
+    <p style="color: rgba(255,255,255,0.9); margin: 0;">Твой корабль связан с другими компьютерами по <strong>сети</strong>. Сегодня ты научишься: узнавать <strong>адрес своего корабля</strong>, проверять, <strong>слышит ли тебя другой корабль</strong>, <strong>скачивать файлы</strong> из интернета, безопасно <strong>подключаться к другим компьютерам</strong> и открывать на своём корабле «ворота» для нужных подключений. Звучит сложно? На самом деле это всего 5 простых команд.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 1.5rem;">🌐 Простым языком: как компьютеры «видят» друг друга</h4>
+<p>Когда компьютеры соединены друг с другом, говорят, что они находятся в <strong>сети</strong> — как корабли, которые могут переговариваться по радиосвязи. Чтобы один корабль мог «вызвать» другой, у каждого должен быть свой номер — <strong>IP-адрес</strong>. Это что-то вроде номера телефона или координат корабля, например <code>192.168.1.42</code>.</p>
+<p>Когда ты заходишь на сайт, ты набираешь имя вроде <code>yandex.ru</code>, а не номер. За превращение имени в адрес отвечает специальная служба — <strong>DNS</strong>. А чтобы попасть в интернет, твой корабль «стыкуется» со специальным устройством — <strong>шлюзом</strong> (обычно это роутер), которое умеет передавать данные дальше, в большие сети. Шлюз — это буквально «ворота» из твоей локальной сети во внешний мир.</p>
+
+<div style="background: linear-gradient(145deg, #0a0a1f, #14142a); padding: 1.5rem; border-radius: 20px; margin: 1.5rem 0; border: 1px solid rgba(255,107,53,0.3);">
+    <h5 style="color: var(--rocket); margin: 0 0 0.75rem;">🔑 Три главных «адреса» твоей сети</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li><strong>IP-адрес</strong> — номер твоего корабля в сети (например, <code>192.168.1.42</code>).</li>
+        <li><strong>Шлюз (gateway)</strong> — «ворота» из твоей сети в интернет, обычно это роутер (например, <code>192.168.1.1</code>).</li>
+        <li><strong>DNS-сервер</strong> — «справочник», который превращает имя сайта (<code>yandex.ru</code>) в его адрес.</li>
+    </ul>
+    <p style="margin: 0.75rem 0 0; color: rgba(255,255,255,0.7); font-size: 0.9rem;">Все три значения обычно настраиваются автоматически при подключении к сети — тебе их вводить вручную почти никогда не придётся. Достаточно просто понимать, что они значат.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🗂️ Словарик: термины урока</h4>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 1rem 0;">
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Сеть</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Соединённые между собой компьютеры, которые могут обмениваться данными. Корабли, которые «слышат» друг друга.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">IP-адрес</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Уникальный «номер телефона» устройства в сети, например <code>192.168.1.42</code>. По нему другие компьютеры находят тебя.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Интерфейс</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Сетевой «разъём» корабля: Wi-Fi, сетевой кабель, «петля» <code>lo</code> для связи с самим собой. У каждого интерфейса свой адрес.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Маска подсети</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Делит» адрес на две части: какая часть — это сеть (дом), а какая — номер устройства в ней. Обычно выглядит как <code>255.255.255.0</code> или <code>/24</code>.</p>
+    </div>
+    <div style="background: rgba(255,215,0,0.08); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,215,0,0.3);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Шлюз (gateway)</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Ворота» из твоей локальной сети в другие сети и интернет. Обычно это роутер с адресом вида <code>192.168.1.1</code>. Все данные «наружу» уходят через него.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">DNS</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Телефонный справочник» интернета: по имени сайта (<code>yandex.ru</code>) находит его IP-адрес. Иначе пришлось бы помнить все номера наизусть.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Порт</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Номер «двери» на компьютере для конкретного вида трафика. SSH использует порт 22, веб-сайты — 80 и 443. Порт + адрес = как «улица, дом».</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Брандмауэр (файрвол)</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Охранник корабля»: проверяет входящие и исходящие подключения и пропускает только разрешённые. Простой вариант — <code>ufw</code>.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">SSH</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);;">Защищённый способ подключиться к другому компьютеру по сети и управлять им, как будто сидишь за ним. Весь трафик шифруется.</p>
+    </div>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🚀 Команды для миссии</h4>
+<p>Все 5 команд задания — это проверка связи и сети. Разберём каждую:</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1.5rem 0;">
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">ip addr — «покажи мои адреса»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Показывает все сетевые интерфейсы и их адреса. Здесь ты увидишь свой IP-адрес, маску и адрес шлюза. Это «бортовой номер» твоего корабля.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>ip addr</code> — адреса всех сетевых интерфейсов<br>
+            <code>ip route show</code> — адрес шлюза (ворота наружу)
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">ping — «проверь связь»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Отправляет «сигнал» указанному адресу и ждёт ответа. Если ответы приходят — связь есть. Флаг <code>-c 4</code> значит «отправь ровно 4 сигнала и остановись» (без него ping будет стучать бесконечно).</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>ping -c 4 8.8.8.8</code> — отправить 4 сигнала<br>
+            <code>ping -c 4 yandex.ru</code> — проверить доступность сайта
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--alien); margin: 0 0 0.5rem;">wget — «скачай файл»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Скачивает файл по адресу в текущую папку. Например, <code>wget http://site.ru/index.html</code> скачает страницу <code>index.html</code>.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>wget http://site.ru/index.html</code> — скачать файл с сайта
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--rocket); margin: 0 0 0.5rem;">ssh — «подключись безопасно»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Защищённое подключение к другому компьютеру. <code>ssh пилот@сервер</code> значит «подключись к компьютеру „сервер" под именем „пилот"». После этого ты попадёшь в его терминал. При первом подключении система спросит, доверяешь ли ты серверу (ответь <code>yes</code>), а затем попросит пароль.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>ssh пилот@сервер</code> — войти на сервер под пользователем «пилот»<br>
+            <span style="color: rgba(255,255,255,0.55);">Подлинность хоста «сервер» не может быть установлена.<br>
+            Are you sure you want to continue connecting (yes/no)? yes<br>
+            пилот@сервер's password: ********<br></span>
+            <span style="color: rgba(255,255,255,0.85);">пилот@сервер:~$</span>
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--star); margin: 0 0 0.5rem;">ufw — «настрой охранника»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Простой брандмауэр (Uncomplicated Firewall). <code>sudo ufw allow 22</code> открывает порт 22 — «дверь» для входящих SSH-подключений, чтобы другие корабли могли к тебе подключаться.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>sudo ufw allow 22</code> — разрешить входящие на порт 22<br>
+            <code>sudo ufw status</code> — посмотреть правила<br>
+            <code>sudo ufw enable</code> — включить брандмауэр
+        </div>
+    </div>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin: 1.5rem 0;">
+    <h5 style="color: var(--star); margin: 0 0 0.5rem;"><i class="fas fa-shield-alt"></i> Критические меры безопасности</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Регулярно обновляй систему: <code>sudo apt update && sudo apt upgrade</code>.</li>
+        <li>Используй сложные пароли и не входи в систему как root без необходимости.</li>
+        <li>Не открывай «лишние двери»: разрешай в брандмауэре только те порты, которые реально нужны.</li>
+        <li>В Astra Linux с секретными данными используй только сертифицированное ПО и не отключай встроенную защиту.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-lightbulb"></i> Космический совет</h5>
+    <p style="margin: 0;">Не запоминай адреса и порты — помни идею. IP-адрес = номер корабля, шлюз = ворота в интернет, DNS = справочник имён, порт = номер двери, брандмауэр = охранник, SSH = защищённый трап. Команды <code>ip addr</code>, <code>ping</code> и <code>wget</code> — это твои «радар», «рация» и «крановщик».</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-info-circle"></i> Итоги урока</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Сеть — это корабли, которые общаются; у каждого есть IP-адрес.</li>
+        <li>Шлюз — «ворота» в интернет, DNS — справочник имён сайтов.</li>
+        <li><code>ip addr</code> показывает адреса, <code>ping</code> проверяет связь, <code>wget</code> скачивает, <code>ssh</code> подключает.</li>
+        <li>Брандмауэр (<code>ufw</code>) охраняет «двери» (порты) корабля.</li>
+        <li>Обновления и сложные пароли — база безопасности.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--star); margin: 0 0 0.75rem;"><i class="fas fa-question-circle"></i> Проверь себя</h5>
+    <ol style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Что такое IP-адрес? Приведи пример.</li>
+        <li>Зачем нужен шлюз? А DNS?</li>
+        <li>Какая команда показывает сетевые адреса твоего компьютера?</li>
+        <li>Как проверить, что связь с другим компьютером есть?</li>
+        <li>Что такое брандмауэр и зачем открывать порт 22 для SSH?</li>
+    </ol>
+</div>

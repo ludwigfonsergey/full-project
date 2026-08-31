@@ -1,0 +1,190 @@
+/* LinuxRush — космические очки (XP): виджет, достижения, конфетти */
+
+/* Виджет XP в навбаре */
+.xp-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 50px;
+    padding: 6px 14px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.08);
+}
+
+.xp-widget:hover {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.xp-widget .xp-level {
+    font-family: 'Orbitron', sans-serif;
+    color: #00f2fe;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.xp-widget .xp-star {
+    color: #ffd700;
+}
+
+.xp-widget .xp-value {
+    font-weight: 700;
+    color: #ffd700;
+    white-space: nowrap;
+}
+
+.xp-widget .xp-bar-wrap {
+    width: 60px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.xp-widget .xp-bar-fill {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #00f2fe, #a78bfa, #ffd700);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+@keyframes xp-widget-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.1); }
+    50% { box-shadow: 0 0 26px rgba(255, 215, 0, 0.45); }
+}
+
+.xp-widget.glow {
+    animation: xp-widget-glow 1.2s ease 2;
+    border-color: #ffd700;
+}
+
+/* Слой конфетти */
+.lr-confetti-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1999;
+}
+
+.lr-confetti {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: lr-confetti-fall linear forwards;
+}
+
+@keyframes lr-confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0.6; }
+}
+
+/* Достижение-попап */
+.lr-achievement {
+    position: fixed;
+    top: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    background: linear-gradient(145deg, #1a1a3e, #2d2d5a);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    border-radius: 20px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 215, 0, 0.15);
+    min-width: 340px;
+    max-width: 92vw;
+    animation: lr-achievement-in 0.5s ease;
+}
+
+@keyframes lr-achievement-in {
+    from { opacity: 0; transform: translate(-50%, -30px) scale(0.8); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.lr-achievement.hide {
+    animation: lr-achievement-out 0.4s ease forwards;
+}
+
+@keyframes lr-achievement-out {
+    to { opacity: 0; transform: translate(-50%, -20px) scale(0.9); }
+}
+
+.lr-achievement .lr-ach-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.lr-achievement .lr-ach-text {
+    flex: 1;
+}
+
+.lr-achievement .lr-ach-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #00f2fe;
+    text-transform: uppercase;
+    margin: 0 0 3px;
+}
+
+.lr-achievement .lr-ach-title {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffd700;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.lr-achievement .lr-ach-desc {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.88rem;
+    margin: 4px 0 0;
+}
+
+/* Всплытие "+10 XP" */
+.lr-xp-float {
+    position: fixed;
+    top: 88px;
+    right: 30px;
+    z-index: 2001;
+    color: #ffd700;
+    font-weight: 800;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+    pointer-events: none;
+    animation: lr-xp-float-up 1.6s ease forwards;
+}
+
+@keyframes lr-xp-float-up {
+    0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+    20% { opacity: 1; transform: translateY(0) scale(1.1); }
+    100% { opacity: 0; transform: translateY(-46px) scale(1); }
+}
+
+@media (max-width: 768px) {
+    .xp-widget .xp-bar-wrap { display: none; }
+    .lr-achievement { min-width: 0; width: 92vw; padding: 16px 18px; }
+    .lr-xp-float { right: 16px; }
+}

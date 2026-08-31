@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Об эскадре - LinuxRush</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/xp.css" rel="stylesheet">
+    <style>
+        :root {
+            --space: #0f0f23;
+            --nebula: #1a1a2e;
+            --star: #ffd700;
+            --planet: #4e54c8;
+            --comet: #00f2fe;
+            --rocket: #ff6b35;
+            --alien: #7c3aed;
+            --cosmic: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --galaxy: linear-gradient(135deg, #0c0c2b 0%, #1a1a3e 50%, #2d2d5a 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #ffffff;
+            background: var(--space);
+            overflow-x: hidden;
+        }
+
+        /* Космический фон с частицами */
+        .space-bg {
+            background: var(--galaxy);
+            position: relative;
+        }
+
+        .space-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 242, 254, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Анимации */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes nebulaGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Навигация с свечением */
+        .navbar {
+            background: rgba(15, 15, 35, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--star) !important;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            position: relative;
+        }
+
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--comet);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover::after {
+            transform: scaleX(1);
+        }
+
+        .logo-rocket {
+            color: var(--rocket);
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
+        }
+
+        /* Герой секция */
+        .hero {
+            background: var(--galaxy);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            line-height: 1.8;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Кнопки */
+        .btn-space {
+            background: linear-gradient(45deg, var(--rocket), var(--alien));
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+            text-align: center;
+        }
+
+        .btn-space:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+            color: white;
+        }
+
+        .btn-outline-space {
+            border: 2px solid var(--comet);
+            color: var(--comet);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline-space:hover {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: var(--star);
+            color: var(--star);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Секции */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-dark {
+            background: var(--space);
+        }
+
+        .section-nebula {
+            background: var(--nebula);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Эскадра уток */
+        .squad-section {
+            padding: 100px 0;
+            background: var(--space);
+            position: relative;
+        }
+
+        .duck-profile {
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .duck-profile:hover {
+            transform: translateY(-5px);
+        }
+
+        .duck-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--cosmic);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 
+                0 0 30px rgba(102, 126, 234, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .duck-avatar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: conic-gradient(from 0deg, var(--rocket), var(--comet), var(--alien), var(--rocket));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        .duck-avatar::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--cosmic);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .duck-role {
+            color: var(--comet);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        /* Карточки */
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--cosmic);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: float 5s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: white;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Футер */
+        .cosmic-footer {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--star);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Статистика */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        /* Программа уроков */
+        .lesson-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 1.75rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 242, 254, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .lesson-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--comet);
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .lesson-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--cosmic);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .lesson-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-card p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.9rem;
+            flex: 1;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-link {
+            color: var(--star);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-card:hover .lesson-link {
+            color: var(--comet);
+            transform: translateX(4px);
+        }
+
+        /* Как это работает */
+        .step-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--cosmic);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--star);
+        }
+
+        .step-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .faq-item h5 {
+            color: var(--comet);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .faq-item p {
+            color: rgba(255, 255, 255, 0.75);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-rocket logo-rocket me-2"></i>
+                LinuxRush
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3 flex-wrap">
+                <a href="/lessons/" class="nav-link text-white" style="font-weight: 500;">Уроки</a>
+                <a href="/demo/" class="nav-link text-white" style="font-weight: 500;"><i class="fas fa-play me-1" style="color: var(--comet);"></i>Демо</a>
+                <a href="/dashboard/" class="xp-widget" title="Космические очки: уровень и прогресс до следующего">
+                    <span class="xp-level">LVL <b id="xp-level">1</b></span>
+                    <i class="fas fa-star xp-star"></i>
+                    <span class="xp-value" id="xp-total">0</span>
+                    <span class="xp-bar-wrap"><span class="xp-bar-fill" id="xp-bar-fill"></span></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero space-bg">
+        <div class="stars" id="stars"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12 text-center">
+                    <h1>О проекте LinuxRush</h1>
+                    <p>Космическое приключение в мир Astra Linux: учись, выполняя задания в настоящем терминале вместе с командой уток-космонавтов</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+                        <a href="/demo/" class="btn btn-outline-space">
+                            <i class="fas fa-play me-2"></i>Попробовать демо
+                        </a>
+                        <a href="/lessons/" class="btn btn-space">
+                            <i class="fas fa-rocket me-2"></i>К урокам
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О проекте -->
+    <section class="section section-nebula">
+        <div class="container">
+            <h2 class="section-title">Что такое LinuxRush?</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center mb-4">
+                    <p style="font-size: 1.15rem; color: rgba(255,255,255,0.85);">
+                        LinuxRush — это бесплатный интерактивный курс по операционной системе
+                        <strong style="color: var(--star);">Astra Linux</strong>. Вместо скучных лекций — увлекательная
+                        космическая история: ты — член экипажа корабля, а каждая тема — это миссия,
+                        которую нужно выполнить с помощью команд в учебном терминале прямо в браузере.
+                    </p>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">уроков-миссий</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">интерактивных заданий</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">уровней и достижений</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0 ₽</div>
+                    <div class="stat-label">бесплатно навсегда</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Программа курса -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Программа курса</h2>
+            <p class="text-center mb-4" style="color: rgba(255,255,255,0.7); font-size: 1.05rem;">
+                9 уроков — от первого знакомства с системой до работы с базами данных
+            </p>
+            <div class="row g-4">
+                {% for lesson in program_lessons %}
+                <div class="col-md-4">
+                    <a href="{% url 'lesson_detail' lesson.id %}" class="lesson-card">
+                        <div class="lesson-num">
+                            <span>УРОК {{ lesson.id }}</span>
+                            <i class="fas fa-chevron-right lesson-link"></i>
+                        </div>
+                        <div class="lesson-icon">
+                            <i class="fas fa-{{ lesson.icon }}"></i>
+                        </div>
+                        <h4>{{ lesson.title }}</h4>
+                        <p>{{ lesson.short }}</p>
+                        <span class="lesson-link">Начать урок <i class="fas fa-arrow-right ms-1"></i></span>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="section section-nebula">
+        <div class="container">
+            <h2 class="section-title">Как это работает</h2>
+            <div class="row g-4">
+                {% for step in how_it_works %}
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas {{ step.icon }}"></i>
+                        </div>
+                        <h4>{{ step.title }}</h4>
+                        <p>{{ step.description }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Команда -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Наш экипаж</h2>
+            <p class="text-center mb-4" style="color: rgba(255,255,255,0.7);">
+                Знакомьтесь с командой уток-первопроходцев, которые помогут вам освоить Astra Linux
+            </p>
+            <div class="row">
+                {% for duck in ducks %}
+                <div class="col-md-4">
+                    <div class="duck-profile">
+                        <div class="duck-avatar">
+                            <i class="fas fa-{{ duck.icon }}"></i>
+                        </div>
+                        <h3>{{ duck.name }}</h3>
+                        <div class="duck-role">{{ duck.role }}</div>
+                        <p>{{ duck.description }}</p>
+                        <div class="mt-3">
+                            <small class="text-muted"><i class="fas fa-lightbulb me-1" style="color: var(--star);"></i>{{ duck.fun_fact }}</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-nebula">
+        <div class="container">
+            <h2 class="section-title">Частые вопросы</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    {% for item in faq %}
+                    <div class="faq-item">
+                        <h5><i class="fas fa-circle-question me-2" style="color: var(--star);"></i>{{ item.q }}</h5>
+                        <p>{{ item.a }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Готовы начать приключение?</h2>
+                    <p class="mb-4" style="font-size: 1.2rem; color: rgba(255,255,255,0.8);">
+                        Присоединяйтесь к нашей космической эскадре: 9 уроков, учебный терминал и система
+                        уровней ждут вас. Сначала можно бесплатно попробовать демо — без регистрации.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        {% if user.is_authenticated %}
+                            <a href="/lessons/" class="btn btn-space">
+                                <i class="fas fa-rocket me-2"></i>Начать обучение
+                            </a>
+                        {% else %}
+                            <a href="/register/" class="btn btn-space">
+                                <i class="fas fa-user-plus me-2"></i>Начать обучение
+                            </a>
+                        {% endif %}
+                        <a href="/demo/" class="btn btn-outline-space">
+                            <i class="fas fa-play me-2"></i>Посмотреть демо
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="cosmic-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="footer-logo">
+                        <i class="fas fa-rocket me-2"></i>LinuxRush
+                    </div>
+                    <p class="footer-tagline">
+                        Космическое приключение в мир Astra Linux с командой уток-космонавтов.<br>
+                        Изучайте на интерактивных уроках с автоматической проверкой заданий в терминале!
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="d-flex flex-column gap-2">
+                        <a href="/" class="btn btn-outline-space">
+                            <i class="fas fa-home me-2"></i>На главную
+                        </a>
+                        <a href="/demo/" class="btn btn-outline-space" style="border-color: var(--star); color: var(--star); min-width: 200px;">
+                            <i class="fas fa-play me-2"></i>Попробовать демо
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <p style="color: rgba(255, 255, 255, 0.5); font-size: 0.9rem;">
+                        Присоединяйтесь к эскадре и станьте мастером Astra Linux!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/xp.js"></script>
+    <script>
+        // Создание звёздного неба
+        function createStars() {
+            const stars = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 2 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                stars.appendChild(star);
+            }
+        }
+
+        // Анимация появления элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            XpSystem.init();
+
+            const animatedElements = document.querySelectorAll('.duck-profile, .lesson-card, .step-card, .stat-card, .faq-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

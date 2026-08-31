@@ -1,0 +1,125 @@
+<div style="background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.3); border-radius: 15px; padding: 1.5rem; margin: 0 0 1.5rem;">
+    <h4 style="color: var(--star); margin: 0 0 0.75rem;">🎯 Цель урока</h4>
+    <p style="color: rgba(255,255,255,0.9); margin: 0;">Linux — многопользовательская система: за одним компьютером могут работать несколько человек, и у каждого — свой <strong>пользователь</strong> (учётная запись). Пользователей объединяют в <strong>группы</strong>, чтобы давать целому «экипажу» общий доступ к нужным папкам. Сегодня ты соберёшь свою команду: создашь <strong>группу</strong>, <strong>пользователя</strong>, задашь ему <strong>пароль</strong> и проверишь, всё ли получилось.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 1.5rem;">👥 Простым языком: пользователи и группы</h4>
+<p>Представь космический корабль с командой. У каждого члена экипажа — свой пропуск (учётная запись пользователя) и свой уровень допуска: кому-то можно в машинное отделение, кому-то — только в каюту. Так и в Linux: каждый, кто работает с компьютером, входит в систему под своим <strong>именем пользователя</strong> и имеет доступ только к тому, что ему разрешено.</p>
+<p>А <strong>группы</strong> — это способ выдать пропуск сразу нескольким людям. Вместо того чтобы вручную разрешать доступ 10 инженерам по отдельности, можно один раз создать группу «инженеры», добавить туда всех 10 — и настроить доступ один раз для всей группы. Удобно, правда?</p>
+
+<div style="background: linear-gradient(145deg, #0a0a1f, #14142a); padding: 1.5rem; border-radius: 20px; margin: 1.5rem 0; border: 1px solid rgba(124,58,237,0.3);">
+    <h5 style="color: var(--alien); margin: 0 0 0.75rem;">👑 Три типа «жителей» системы</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li><strong>root</strong> (UID 0) — «капитан корабля». Может делать всё: менять любые файлы, ставить программы, управлять пользователями. Из-за этого его используют осторожно и по делу.</li>
+        <li><strong>Обычные пользователи</strong> (UID 1000 и выше) — «члены экипажа». Полный доступ к своей домашней папке, а для «капитанских» действий просят разрешения через <code>sudo</code>.</li>
+        <li><strong>Системные пользователи</strong> (UID 1–999) — «служебные роботы». За них в систему никто не входит: это аккаунты программ-служб, например веб-сервера.</li>
+    </ul>
+    <p style="margin: 0.75rem 0 0; color: rgba(255,255,255,0.7); font-size: 0.9rem;">UID — это просто номер пользователя в системе. Про «капитана» root и «пропуск» sudo ты подробнее узнаешь ниже.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🗂️ Словарик: термины урока</h4>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 1rem 0;">
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Пользователь</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Учётная запись человека в системе: имя + пароль + домашняя папка. У каждого — свои права и файлы.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Группа</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">«Команда» пользователей. Доступ, выданный группе, получают все её участники.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">root</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Главный администратор с номером UID 0. «Капитан корабля» с полной властью над системой.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">UID / GID</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Числовые номера пользователя (UID) и его основной группы (GID). Системе удобнее работать с числами, чем с именами.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">sudo</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Слово-«пропуск»: <code>sudo команда</code> выполняет команду от имени root, но без постоянной работы «капитаном». Просит ввести твой пароль.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Принцип минимальных прав</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Золотое правило: давай пользователю ровно столько прав, сколько нужно для работы, — и ни граммом больше. Так меньше риск сломать или случайно испортить.</p>
+    </div>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🚀 Команды для миссии</h4>
+<p>Собери команду корабля! Команды создания групп и пользователей меняют систему, поэтому их выполняют с <code>sudo</code>:</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1.5rem 0;">
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">whoami — «кто я?»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Ты видел её в уроке 1. Показывает, под каким пользователем ты сейчас работаешь. Хорошая привычка — проверять перед «опасными» командами.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>whoami</code> — твоё имя в системе
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">groupadd — «создай группу»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Создаёт новую группу. Название даёшь сам — например, «экипаж».</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>sudo groupadd экипаж</code> — создать группу «экипаж»
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">useradd — «создай пользователя»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Создаёт учётную запись. Флаг <code>-G экипаж</code> сразу добавляет нового пользователя в группу «экипаж».</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>sudo useradd пилот</code> — создать пользователя «пилот»<br>
+            <code>sudo useradd -G экипаж пилот</code> — создать и сразу добавить в группу
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--alien); margin: 0 0 0.5rem;">passwd — «задай пароль»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Устанавливает или меняет пароль. Просто <code>passwd</code> — сменить свой пароль, <code>sudo passwd имя</code> — пароль другому пользователю. После запуска система попросит ввести новый пароль и повторить его.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>sudo passwd пилот</code> — задать пароль пользователю «пилот»<br>
+            <span style="color: rgba(255,255,255,0.55);">New password:<br>
+            Retype new password:<br></span>
+            <span style="color: rgba(255,255,255,0.85);">passwd: password updated successfully</span>
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--rocket); margin: 0 0 0.5rem;">id — «проверь пропуск»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Показывает номер пользователя (UID), группу (GID) и список групп, в которых он состоит. Отличная команда для проверки, всё ли создалось правильно.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>id</code> — данные о себе<br>
+            <code>id пилот</code> — данные о пользователе «пилот»
+        </div>
+    </div>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin: 1.5rem 0;">
+    <h5 style="color: var(--star); margin: 0 0 0.5rem;"><i class="fas fa-exclamation-triangle"></i> Важно</h5>
+    <p style="margin: 0;">Без <code>sudo</code> команды <code>groupadd</code> и <code>useradd</code> не сработают: у обычного пользователя просто не хватит прав менять систему. Если команда ответила «Operation not permitted» — ты забыл <code>sudo</code>.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-lightbulb"></i> Космический совет</h5>
+    <p style="margin: 0;">Где хранятся данные о пользователях? В файле <code>/etc/passwd</code> — список пользователей, в <code>/etc/group</code> — список групп. Пароли лежат отдельно, в <code>/etc/shadow</code>, в зашифрованном виде — читать его может только root. Посмотри эти файлы командой <code>cat /etc/passwd</code>, когда захочешь убедиться, что всё создалось.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-info-circle"></i> Итоги урока</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Linux многопользовательский: у каждого — своя учётная запись и свои права.</li>
+        <li>root — «капитан» с полной властью; обычные пользователи получают его права через <code>sudo</code>.</li>
+        <li>Группы упрощают выдачу прав целому «экипажу» за один раз.</li>
+        <li><code>groupadd</code>, <code>useradd</code>, <code>passwd</code>, <code>id</code> — собрать и проверить команду.</li>
+        <li>Всегда придерживайся принципа минимальных прав.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--star); margin: 0 0 0.75rem;"><i class="fas fa-question-circle"></i> Проверь себя</h5>
+    <ol style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Какие типы пользователей бывают в Linux?</li>
+        <li>Чем группа помогает при выдаче прав?</li>
+        <li>Как создать пользователя и добавить его в группу?</li>
+        <li>Зачем нужен <code>sudo</code>?</li>
+        <li>Как проверить, в каких группах состоит пользователь?</li>
+    </ol>
+</div>

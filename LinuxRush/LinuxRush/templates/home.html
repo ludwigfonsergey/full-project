@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxRush - Космическое приключение в мир Astra Linux</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/xp.css" rel="stylesheet">
+    <style>
+        :root {
+            --space: #0f0f23;
+            --nebula: #1a1a2e;
+            --star: #ffd700;
+            --planet: #4e54c8;
+            --comet: #00f2fe;
+            --rocket: #ff6b35;
+            --alien: #7c3aed;
+            --cosmic: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --galaxy: linear-gradient(135deg, #0c0c2b 0%, #1a1a3e 50%, #2d2d5a 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #ffffff;
+            background: var(--space);
+            overflow-x: hidden;
+        }
+
+        .space-bg {
+            background: var(--galaxy);
+            position: relative;
+        }
+
+        .space-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 242, 254, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+        }
+
+        @keyframes rocketFly {
+            0% { transform: translateX(-100px) translateY(100px) rotate(-45deg); }
+            50% { transform: translateX(50vw) translateY(-50px) rotate(0deg); }
+            100% { transform: translateX(100vw) translateY(-100px) rotate(45deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes nebulaGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .navbar {
+            background: rgba(15, 15, 35, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.4s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--star) !important;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            position: relative;
+        }
+
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--comet);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover::after {
+            transform: scaleX(1);
+        }
+
+        .logo-rocket {
+            color: var(--rocket);
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link-technopark {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--comet);
+        }
+
+        .nav-link-technopark:hover {
+            background: rgba(0, 240, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-link-techfluency {
+            background: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: #ff55ff;
+        }
+
+        .nav-link-techfluency:hover {
+            background: rgba(138, 43, 226, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-login-btn {
+            background: linear-gradient(45deg, var(--rocket), var(--alien));
+            border: none;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero {
+            background: var(--galaxy);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            line-height: 1.8;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .cosmic-objects {
+            position: relative;
+            height: 500px;
+        }
+
+        .planet {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--cosmic);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 
+                inset -20px -20px 20px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(78, 84, 200, 0.5),
+                0 0 100px rgba(78, 84, 200, 0.3);
+            animation: nebulaGlow 4s ease-in-out infinite;
+        }
+
+        .planet::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 30%;
+            width: 40px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(5px);
+        }
+
+        .moon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #cccccc, #aaaaaa);
+            animation: orbit 10s linear infinite;
+            box-shadow: 0 0 20px rgba(204, 204, 204, 0.5);
+        }
+
+        .rocket {
+            position: absolute;
+            font-size: 3rem;
+            color: var(--rocket);
+            animation: rocketFly 15s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.8));
+            z-index: 10;
+        }
+
+        .btn-space {
+            background: linear-gradient(45deg, var(--rocket), var(--alien));
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+            text-align: center;
+        }
+
+        .btn-space::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-space:hover::before {
+            left: 100%;
+        }
+
+        .btn-space:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+            color: white;
+        }
+
+        .btn-outline-space {
+            border: 2px solid var(--comet);
+            color: var(--comet);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline-space::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-outline-space:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline-space:hover {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: var(--star);
+            color: var(--star);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .missions {
+            padding: 100px 0;
+            background: var(--nebula);
+            position: relative;
+        }
+
+        .mission-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rocket), var(--comet));
+        }
+
+        .mission-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top right, rgba(255, 107, 53, 0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mission-card:hover::after {
+            opacity: 1;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(255, 107, 53, 0.1);
+        }
+
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--cosmic);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .mission-icon i {
+            font-size: 2rem;
+            color: white;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .mission-level {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .level-beginner { background: var(--comet); color: var(--space); }
+        .level-advanced { background: var(--alien); color: white; }
+        .level-expert { background: var(--rocket); color: white; }
+
+        .mission-meta {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .squad-section {
+            padding: 100px 0;
+            background: var(--space);
+            position: relative;
+        }
+
+        .duck-profile {
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .duck-profile:hover {
+            transform: translateY(-5px);
+        }
+
+        .duck-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--cosmic);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 
+                0 0 30px rgba(102, 126, 234, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .duck-avatar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: conic-gradient(from 0deg, var(--rocket), var(--comet), var(--alien), var(--rocket));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        .duck-avatar::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--cosmic);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .duck-role {
+            color: var(--comet);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        .galaxy-stats {
+            padding: 80px 0;
+            background: var(--nebula);
+            position: relative;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ai-section {
+            padding: 100px 0;
+            background: var(--space);
+        }
+
+        .ai-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 25px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(0, 242, 254, 0.1), transparent 70%);
+            opacity: 0.5;
+        }
+
+        .ai-icon {
+            font-size: 4rem;
+            color: var(--comet);
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.5));
+        }
+
+        .platform-features {
+            padding: 100px 0;
+            background: var(--nebula);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top left, rgba(255, 107, 53, 0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--cosmic);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: float 5s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: white;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .cosmic-footer {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cosmic-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--comet), transparent);
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--star);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cosmic-objects-footer {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            opacity: 0.1;
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .btn-footer {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-footer-technopark {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--comet);
+        }
+
+        .btn-footer-technopark:hover {
+            background: rgba(0, 240, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .btn-footer-techfluency {
+            background: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: #ff55ff;
+        }
+
+        .btn-footer-techfluency:hover {
+            background: rgba(138, 43, 226, 0.2);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cosmic-objects {
+                height: 300px;
+                margin-top: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-space, .btn-outline-space {
+                min-width: 250px;
+            }
+            
+            .nav-buttons {
+                justify-content: center;
+            }
+            
+            .footer-buttons {
+                justify-content: center;
+                margin-top: 20px;
+            }
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .cosmic-text {
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-rocket logo-rocket me-2"></i>
+                LinuxRush
+            </a>
+            
+            <div class="nav-buttons">
+                {% if user.is_authenticated %}
+                <a href="/dashboard/" class="xp-widget" title="Космические очки: уровень и прогресс до следующего">
+                    <span class="xp-level">LVL <b id="xp-level">1</b></span>
+                    <i class="fas fa-star xp-star"></i>
+                    <span class="xp-value" id="xp-total">0</span>
+                    <span class="xp-bar-wrap"><span class="xp-bar-fill" id="xp-bar-fill"></span></span>
+                </a>
+                {% endif %}
+                <a href="/" class="nav-link nav-link-technopark">
+                    <i class="fas fa-microchip"></i>
+                    Технопарк
+                </a>
+                <a href="/" class="nav-link nav-link-techfluency">
+                    <i class="fas fa-language"></i>
+                    TechFluency
+                </a>
+                {% if user.is_authenticated %}
+                <a href="/logout/" class="nav-login-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Выйти
+                </a>
+                {% else %}
+                <a href="/login/" class="nav-login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero space-bg">
+        <div class="stars" id="stars"></div>
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>LinuxRush</h1>
+                        <p>Присоединяйтесь к космической эскадре из четырёх уток-первопроходцев! Изучайте Astra Linux на интерактивных уроках и выполняйте задания в настоящем терминале прямо в браузере — с проверкой и очками опыта.</p>
+                        
+                        <div class="hero-buttons">
+                            <a href="/lessons/" class="btn btn-space">
+                                <i class="fas fa-play me-2"></i>
+                                Начать миссию
+                            </a>
+                            <a href="/about/" class="btn btn-outline-space">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Об эскадре
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="cosmic-objects">
+                        <div class="planet"></div>
+                        <div class="moon"></div>
+                        <div class="rocket">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="squad-section space-bg">
+        <div class="container">
+            <h2 class="section-title">Наша космическая эскадра</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-4">
+                    <div class="duck-profile">
+                        <div class="duck-avatar">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <h4>Кряк</h4>
+                        <div class="duck-role">Молодой космонавт</div>
+                        <p>Только начинает свой путь в изучении Astra Linux. Энтузиаст с большими амбициями.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="duck-profile">
+                        <div class="duck-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h4>Др. Крядберг</h4>
+                        <div class="duck-role">Опытный учёный</div>
+                        <p>Глубоко изучил Astra Linux и готов делиться знаниями с новичками.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="duck-profile">
+                        <div class="duck-avatar">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Крякель</h4>
+                        <div class="duck-role">Гениальный инженер</div>
+                        <p>Создал космический корабль для путешествий по миру Linux.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="missions space-bg">
+        <div class="container">
+            <h2 class="section-title">Космические миссии</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="mission-card">
+                        <span class="mission-level level-beginner">Старт</span>
+                        <div class="mission-icon">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                        <h4>Запуск корабля</h4>
+                        <p>Интерактивный курс об установке и первых командах Astra Linux. Пройдите инициализацию системы вместе с эскадрой!</p>
+                        <div class="mission-meta">
+                            <small><i class="fas fa-book me-1"></i>12 уроков</small>
+                            <small class="ms-3"><i class="fas fa-check-circle me-1"></i>Авто-проверка</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mission-card">
+                        <span class="mission-level level-advanced">Эксперт</span>
+                        <div class="mission-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Защита галактики</h4>
+                        <p>Уроки о системах безопасности Astra Linux. Отразите космические угрозы и защитите эскадру!</p>
+                        <div class="mission-meta">
+                            <small><i class="fas fa-book me-1"></i>18 уроков</small>
+                            <small class="ms-3"><i class="fas fa-check-circle me-1"></i>Авто-проверка</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mission-card">
+                        <span class="mission-level level-expert">Легенда</span>
+                        <div class="mission-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h4>Межзвёздные сети</h4>
+                        <p>Приключение о сетевых технологиях. Настройте связь между планетами-репозиториями!</p>
+                        <div class="mission-meta">
+                            <small><i class="fas fa-book me-1"></i>15 уроков</small>
+                            <small class="ms-3"><i class="fas fa-check-circle me-1"></i>Авто-проверка</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="galaxy-stats">
+        <div class="container">
+            <h2 class="section-title">Освоение галактики</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <div class="stat-number" data-count="42">0</div>
+                        <p>Космических миссий</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" data-count="1567">0</div>
+                        <p>Уток-исследователей</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="stat-number" data-count="24500">0</div>
+                        <p>Авто-проверок</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="stat-number" data-count="100">0%</div>
+                        <p>Успешных запусков</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="ai-card">
+                        <div class="ai-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="cosmic-text">Автоматическая проверка заданий</h3>
+                        <p class="lead">Каждое задание в учебном терминале проверяется автоматически прямо в браузере. Ввёл правильную команду — получил очки опыта и двинулся дальше. Никакой ручной проверки, только мгновенная обратная связь!</p>
+                        <div class="row mt-4">
+                            <div class="col-md-4">
+                                <h5 class="cosmic-text">Автоматически</h5>
+                                <p>Мгновенная проверка решений</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h5 class="cosmic-text">Объективно</h5>
+                                <p>Честная оценка без предвзятости</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h5 class="cosmic-text">Подробно</h5>
+                                <p>Детальный разбор ошибок</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="platform-features">
+        <div class="container">
+            <h2 class="section-title">Как устроено обучение</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h5>Интерактивные уроки</h5>
+                        <p>Изучайте Astra Linux через увлекательные космические истории с практикой в терминале</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h5>Авто-проверка</h5>
+                        <p>Задания в терминале проверяются автоматически — мгновенный результат без ожидания</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-space-shuttle"></i>
+                        </div>
+                        <h5>Космический прогресс</h5>
+                        <p>Отслеживайте ваш путь от новичка до мастера Astra Linux</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="cosmic-footer">
+        <div class="cosmic-objects-footer">
+            <div class="planet" style="width: 100px; height: 100px;"></div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="footer-content">
+                        <div class="footer-logo">
+                            <i class="fas fa-rocket me-2"></i>
+                            LinuxRush
+                        </div>
+                        <p class="footer-tagline">
+                            Космическое приключение в мир Astra Linux с эскадрой из четырёх уток-первопроходцев.<br>
+                            Изучайте на интерактивных уроках с автоматической проверкой заданий в терминале!
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="footer-buttons">
+                        <a href="/" class="btn-footer btn-footer-technopark">
+                            <i class="fas fa-microchip"></i>
+                            Технопарк
+                        </a>
+                        <a href="/" class="btn-footer btn-footer-techfluency">
+                            <i class="fas fa-language"></i>
+                            TechFluency
+                        </a>
+                        <a href="/login/" class="btn btn-outline-space">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                            Войти
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <p style="color: rgba(255, 255, 255, 0.5); font-size: 0.9rem;">
+                        Присоединяйтесь к эскадре и станьте мастером Astra Linux!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/xp.js"></script>
+    <script>
+        function createStars() {
+            const stars = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                stars.appendChild(star);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            XpSystem.init();
+
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.style.background = 'rgba(15, 15, 35, 0.98)';
+                    navbar.style.boxShadow = '0 2px 20px rgba(255, 215, 0, 0.1)';
+                } else {
+                    navbar.style.background = 'rgba(15, 15, 35, 0.9)';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const increment = target / 100;
+                let current = 0;
+
+                const updateCount = () => {
+                    if (current < target) {
+                        current = Math.min(current + increment, target);
+                        counter.innerText = Math.floor(current) + (counter.textContent.includes('%') ? '%' : '');
+                        setTimeout(updateCount, 20);
+                    }
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+
+                observer.observe(counter);
+            });
+
+            const animatedElements = document.querySelectorAll('.mission-card, .feature-card, .duck-profile, .stat-card');
+            
+            const elementObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                elementObserver.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxRush - {{ lesson.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/xp.css" rel="stylesheet">
+    <style>
+        :root {
+            --space: #0f0f23;
+            --nebula: #1a1a2e;
+            --star: #ffd700;
+            --planet: #4e54c8;
+            --comet: #00f2fe;
+            --rocket: #ff6b35;
+            --alien: #7c3aed;
+            --cosmic: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --galaxy: linear-gradient(135deg, #0c0c2b 0%, #1a1a3e 50%, #2d2d5a 100%);
+            --terminal-bg: #0a0a12;
+            --terminal-text: #00ff00;
+            --terminal-border: #00ff00;
+            --success: #00ff9d;
+            --error: #ff4d4d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #ffffff;
+            background: var(--space);
+            overflow-x: hidden;
+        }
+
+        .space-bg {
+            background: var(--galaxy);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .space-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 242, 254, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Навигация */
+        .navbar {
+            background: rgba(15, 15, 35, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--star) !important;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .logo-rocket {
+            color: var(--rocket);
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-lesson-btn {
+            background: linear-gradient(45deg, var(--rocket), var(--alien));
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 15px;
+        }
+
+        .nav-lesson-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            color: white;
+        }
+
+        /* Контейнер урока */
+        .lesson-container {
+            padding: 120px 0 50px;
+        }
+
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .lesson-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Эмулятор терминала */
+        .terminal-container {
+            background: var(--terminal-bg);
+            border: 2px solid var(--terminal-border);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+        }
+
+        .terminal-header {
+            background: rgba(0, 255, 0, 0.1);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--terminal-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .terminal-title {
+            font-family: 'Orbitron', monospace;
+            color: var(--terminal-text);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27ca3f; }
+
+        .terminal-body {
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: var(--terminal-text);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        /* Тематическое оформление терминала для каждого урока */
+        .terminal-container[data-theme] {
+            border-color: var(--term-accent);
+            box-shadow: 0 0 30px var(--term-glow);
+        }
+
+        .terminal-container[data-theme] .terminal-header {
+            background: var(--term-header-bg);
+            border-bottom-color: var(--term-accent);
+        }
+
+        .terminal-container[data-theme] .terminal-title,
+        .terminal-container[data-theme] .terminal-prompt {
+            color: var(--term-accent);
+        }
+
+        .terminal-container[data-theme] .terminal-body {
+            background: var(--term-body-bg);
+        }
+
+        .terminal-container[data-theme] .terminal-output {
+            color: var(--term-output);
+        }
+
+        .terminal-container[data-theme] .terminal-input {
+            caret-color: var(--term-accent);
+        }
+
+        .terminal-container[data-theme] .mission-progress-bar {
+            background: linear-gradient(90deg, var(--term-accent), var(--comet));
+        }
+
+        /* Палитры уроков */
+        .terminal-container[data-theme="green"]  { --term-accent: #00ff9d; --term-glow: rgba(0, 255, 157, 0.25); --term-header-bg: rgba(0, 255, 157, 0.1);  --term-body-bg: #07120c; --term-output: #b8f7d4; }
+        .terminal-container[data-theme="cyan"]   { --term-accent: #22d3ee; --term-glow: rgba(34, 211, 238, 0.25); --term-header-bg: rgba(34, 211, 238, 0.1);  --term-body-bg: #071318; --term-output: #c0eff7; }
+        .terminal-container[data-theme="gold"]   { --term-accent: #fbbf24; --term-glow: rgba(251, 191, 36, 0.25);  --term-header-bg: rgba(251, 191, 36, 0.1);  --term-body-bg: #141006; --term-output: #f8e9bb; }
+        .terminal-container[data-theme="orange"] { --term-accent: #fb923c; --term-glow: rgba(251, 146, 60, 0.25);  --term-header-bg: rgba(251, 146, 60, 0.1);  --term-body-bg: #140e07; --term-output: #f8d7b4; }
+        .terminal-container[data-theme="purple"] { --term-accent: #a78bfa; --term-glow: rgba(167, 139, 250, 0.28); --term-header-bg: rgba(167, 139, 250, 0.1);  --term-body-bg: #0f0b1a; --term-output: #ddd2ff; }
+        .terminal-container[data-theme="red"]    { --term-accent: #fb7185; --term-glow: rgba(251, 113, 133, 0.25); --term-header-bg: rgba(251, 113, 133, 0.1);  --term-body-bg: #17090d; --term-output: #f8c6ce; }
+        .terminal-container[data-theme="pink"]   { --term-accent: #f472b6; --term-glow: rgba(244, 114, 182, 0.25); --term-header-bg: rgba(244, 114, 182, 0.1);  --term-body-bg: #15090f; --term-output: #f6cae0; }
+        .terminal-container[data-theme="lime"]   { --term-accent: #a3e635; --term-glow: rgba(163, 230, 53, 0.25);  --term-header-bg: rgba(163, 230, 53, 0.1);  --term-body-bg: #0d1207; --term-output: #e2f6bc; }
+        .terminal-container[data-theme="blue"]   { --term-accent: #00f2fe; --term-glow: rgba(0, 242, 254, 0.25);  --term-header-bg: rgba(0, 242, 254, 0.1);   --term-body-bg: #071018; --term-output: #b8f7ff; }
+
+        .terminal-line {
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+
+        .terminal-prompt {
+            color: #00ff9d;
+            font-weight: bold;
+        }
+
+        .terminal-command {
+            color: #ffffff;
+        }
+
+        .terminal-output {
+            color: #a6ffd6;
+            margin-left: 20px;
+            white-space: pre-wrap;
+        }
+
+        .terminal-success {
+            color: var(--success);
+            margin-left: 20px;
+        }
+
+        .terminal-error {
+            color: var(--error);
+            margin-left: 20px;
+            white-space: pre-wrap;
+        }
+
+        .terminal-hint {
+            color: var(--star);
+            margin-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .terminal-hint code {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--comet);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .terminal-wrong {
+            color: #ff6b6b;
+            background: rgba(255, 77, 77, 0.12);
+            border: 1px solid rgba(255, 77, 77, 0.5);
+            border-left: 5px solid #ff4d4d;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 6px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: shake 0.4s ease;
+        }
+
+        .terminal-wrong i {
+            font-size: 1.4rem;
+            color: #ff4d4d;
+            flex-shrink: 0;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .terminal-input {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            flex: 1;
+            margin-left: 10px;
+            outline: none;
+            caret-color: #00ff00;
+        }
+
+        .terminal-input:focus {
+            outline: none;
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: #00ff00;
+            animation: blink 1s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .mission-status {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid var(--terminal-border);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mission-progress {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .mission-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--terminal-text), var(--comet));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .mission-tasks {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+
+        .mission-task {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mission-task.completed {
+            color: var(--success);
+        }
+
+        .mission-task i {
+            width: 20px;
+        }
+
+        .reset-btn {
+            background: rgba(255, 107, 53, 0.2);
+            border: 1px solid var(--rocket);
+            color: var(--rocket);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 107, 53, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .command-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .command-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--terminal-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .chapter-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .chapter-number {
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            background: var(--cosmic);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px 30px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--comet);
+            color: var(--comet);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(45deg, var(--rocket), var(--alien));
+            border: none;
+        }
+
+        .nav-btn.next:hover {
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .lesson-title {
+                font-size: 2rem;
+            }
+            
+            .command-card {
+                padding: 1.5rem;
+            }
+            
+            .chapter-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .lesson-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                justify-content: center;
+            }
+        }
+
+        .lesson-content {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+
+        .lesson-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-content ul, .lesson-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-content code {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--comet);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .lesson-content strong {
+            color: var(--star);
+        }
+
+        .achievement-popup {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--star), var(--comet));
+            color: black;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            display: none;
+            z-index: 9999;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="space-bg">
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-rocket logo-rocket me-2"></i>
+                LinuxRush
+            </a>
+            
+            <div class="d-flex" style="gap: 12px; align-items: center;">
+                <a href="/dashboard/" class="xp-widget" title="Космические очки: уровень и прогресс до следующего" data-server-xp="{{ xp_total }}">
+                    <span class="xp-level">LVL <b id="xp-level">1</b></span>
+                    <i class="fas fa-star xp-star"></i>
+                    <span class="xp-value" id="xp-total">0</span>
+                    <span class="xp-bar-wrap"><span class="xp-bar-fill" id="xp-bar-fill"></span></span>
+                </a>
+                <a href="/dashboard/" class="nav-lesson-btn">
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    Мой кабинет
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Контейнер урока -->
+    <section class="lesson-container">
+        <div class="container">
+            <!-- Заголовок урока -->
+            <div class="lesson-header">
+                <h1 class="lesson-title">{{ lesson.title }}</h1>
+                <p class="lesson-subtitle" style="color: rgba(255, 255, 255, 0.8); max-width: 800px; margin: 0 auto;">
+                    {{ lesson.description }}
+                </p>
+            </div>
+
+            <!-- Эмулятор терминала -->
+            <div class="terminal-container" id="terminal" data-theme="{% if lesson_id == 1 %}green{% elif lesson_id == 2 %}cyan{% elif lesson_id == 3 %}gold{% elif lesson_id == 4 %}orange{% elif lesson_id == 5 %}purple{% elif lesson_id == 6 %}red{% elif lesson_id == 7 %}pink{% elif lesson_id == 8 %}lime{% else %}blue{% endif %}">
+                <div class="terminal-header">
+                    <div class="terminal-title">
+                        <i class="fas fa-terminal"></i>
+                        {% if lesson_id == 1 %}
+                        astra_terminal@linuxrush:~$
+                        {% elif lesson_id == 2 %}
+                        terminal@linuxrush:~$
+                        {% elif lesson_id == 3 %}
+                        fs@linuxrush:~$
+                        {% elif lesson_id == 4 %}
+                        apt@linuxrush:~$
+                        {% elif lesson_id == 5 %}
+                        admin@linuxrush:~$
+                        {% elif lesson_id == 6 %}
+                        netadmin@linuxrush:~$
+                        {% elif lesson_id == 7 %}
+                        desktop@linuxrush:~$
+                        {% elif lesson_id == 8 %}
+                        bash-5.1$
+                        {% else %}
+                        sqlite3 space.db
+                        {% endif %}
+                        <span style="color: var(--star); margin-left: 10px; font-size: 0.8rem;">
+                            <i class="fas fa-flag"></i> Урок {{ lesson_id }}: Практика
+                        </span>
+                    </div>
+                    <div class="terminal-dots">
+                        <div class="terminal-dot dot-red"></div>
+                        <div class="terminal-dot dot-yellow"></div>
+                        <div class="terminal-dot dot-green"></div>
+                    </div>
+                </div>
+                
+                <div class="terminal-body" id="terminal-body">
+                    {% if lesson_id == 9 %}
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@linuxrush:~$</span>
+                        <span class="terminal-command">sqlite3 space.db</span>
+                    </div>
+                    <div class="terminal-line terminal-output">SQLite version 3.40.1 2022-12-28 14:03:47</div>
+                    <div class="terminal-line terminal-output">Enter ".help" for usage hints.</div>
+                    <div class="terminal-line terminal-output">Connected to a new database 'space.db'.</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">sqlite&gt;</span>
+                        <span class="terminal-command">.tables</span>
+                    </div>
+                    <div class="terminal-line terminal-output">
+                        🚀 Добро пожаловать в космическую базу данных!<br>
+                        📚 Тема: {{ lesson.title }}<br>
+                        📖 Всё, что ты введёшь ниже — это SQL-команды.<br>
+                        ✅ Готов к работе с данными!
+                    </div>
+                    {% else %}
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">astra_terminal@linuxrush:~$</span>
+                        <span class="terminal-command">echo "Запуск урока {{ lesson_id }}..."</span>
+                    </div>
+                    <div class="terminal-line terminal-output">Запуск урока {{ lesson_id }}...</div>
+                    
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">astra_terminal@linuxrush:~$</span>
+                        <span class="terminal-command">welcome --mission "{{ lesson.title }}"</span>
+                    </div>
+                    <div class="terminal-line terminal-output">
+                        🚀 Добро пожаловать на урок {{ lesson_id }}!<br>
+                        📚 Тема: {{ lesson.title }}<br>
+                        📖 Описание: {{ lesson.description }}<br>
+                        ✅ Готов к обучению!
+                    </div>
+                    {% endif %}
+                    
+                    <div id="terminal-history"></div>
+                    
+                    <div class="terminal-input-line" id="terminal-input-line">
+                        <span class="terminal-prompt" id="terminal-input-prompt">{% if lesson_id == 9 %}sqlite&gt;{% else %}astra_terminal@linuxrush:~${% endif %}</span>
+                        <input type="text" class="terminal-input" id="terminal-input" autofocus>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статус миссии и задания -->
+            <div class="mission-status">
+                <div style="font-size: 1.5rem; color: var(--terminal-text);">
+                    <i class="fas fa-space-shuttle"></i>
+                </div>
+                <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="color: var(--terminal-text);">Прогресс миссии</span>
+                        <span style="color: var(--terminal-text);" id="mission-progress-text">0%</span>
+                    </div>
+                    <div class="mission-progress">
+                        <div class="mission-progress-bar" id="mission-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <button class="reset-btn" onclick="resetMission()">
+                    <i class="fas fa-redo-alt"></i> Сбросить
+                </button>
+            </div>
+
+            <!-- Список заданий для урока -->
+            <div class="command-card" style="border-color: var(--terminal-border);">
+                <h3 style="color: var(--terminal-text); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-tasks"></i>
+                    Задания миссии
+                </h3>
+                <ul class="mission-tasks" id="mission-tasks">
+                    <!-- Задания для разных уроков -->
+                    {% if lesson_id == 1 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Узнай версию установленной операционной системы
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Выясни, под каким пользователем ты работаешь
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Узнай имя этого компьютера (корабля)
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Проверь, сколько времени система работает без перезагрузки
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Посмотри список ранее введённых команд
+                        </li>
+                    {% elif lesson_id == 2 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Выведи путь, в котором ты сейчас находишься
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Покажи содержимое текущей папки вместе со скрытыми файлами
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Создай папку «корабль»
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Перейди в папку «корабль»
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Выведи на экран текст «Привет»
+                        </li>
+                    {% elif lesson_id == 3 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Посмотри содержимое корневой папки
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Создай папку «документы»
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Создай файл «отчёт.txt»
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Скопируй файл «отчёт.txt» в папку «документы»
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Найди файл «отчёт» внутри текущей папки
+                        </li>
+                    {% elif lesson_id == 4 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Обнови список доступных пакетов
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Установи текстовый редактор vim
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Обнови все установленные пакеты
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Найди пакет vim в репозиториях
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Удали пакет vim
+                        </li>
+                    {% elif lesson_id == 5 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Выясни, под каким пользователем ты работаешь
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Создай группу «экипаж»
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Создай пользователя «пилот» и добавь его в группу «экипаж»
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Установи пароль пользователю «пилот»
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Проверь информацию о пользователе «пилот»
+                        </li>
+                    {% elif lesson_id == 6 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Посмотри сетевые настройки всех интерфейсов
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Проверь связь с адресом 8.8.8.8 четырьмя пакетами
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Скачай файл index.html с сайта site.ru
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Подключись по SSH к серверу «сервер» под пользователем «пилот»
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Разреши входящие подключения на порт 22
+                        </li>
+                    {% elif lesson_id == 7 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Выведи значение переменной окружения DISPLAY
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Открой папку «документы» в графической среде
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Запусти графический браузер Firefox
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Проверь настройки экрана
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Сделай скриншот экрана
+                        </li>
+                    {% elif lesson_id == 8 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Создай файл скрипта mission.sh
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Сделай скрипт mission.sh исполняемым
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Выведи в скрипте приветственное сообщение «Привет, космос!»
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Объяви переменную с именем пользователя
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Прочитай ввод пользователя в скрипте
+                        </li>
+                    {% elif lesson_id == 9 %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Открой (или создай) базу данных space.db
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Создай в базе таблицу «космонавты»
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Добавь в таблицу запись о новом космонавте
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Выведи все записи из таблицы «космонавты»
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Обнови данные одного из космонавтов
+                        </li>
+                    {% else %}
+                        <li class="mission-task" id="task1">
+                            <i class="far fa-circle"></i> Покажи содержимое текущей папки
+                        </li>
+                        <li class="mission-task" id="task2">
+                            <i class="far fa-circle"></i> Создай новую папку
+                        </li>
+                        <li class="mission-task" id="task3">
+                            <i class="far fa-circle"></i> Перейди в созданную папку
+                        </li>
+                        <li class="mission-task" id="task4">
+                            <i class="far fa-circle"></i> Создай новый файл
+                        </li>
+                        <li class="mission-task" id="task5">
+                            <i class="far fa-circle"></i> Запиши текст в файл
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <!-- Содержание урока -->
+            <div class="chapter-card">
+                <div class="chapter-number">{{ lesson_id }}</div>
+                <h3 style="color: var(--comet); margin-bottom: 1.5rem;">Содержание урока</h3>
+                <div class="lesson-content">
+                    {{ lesson.content|safe }}
+                </div>
+            </div>
+
+            <!-- Навигация между уроками -->
+            <div class="lesson-navigation">
+                {% if prev_lesson %}
+                <a href="/lesson/{{ prev_lesson }}/" class="nav-btn">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Урок {{ prev_lesson }}
+                </a>
+                {% else %}
+                <a href="/lessons/" class="nav-btn">
+                    <i class="fas fa-list me-2"></i>
+                    Все уроки
+                </a>
+                {% endif %}
+                
+                <a href="/dashboard/" class="nav-btn">
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    В кабинет
+                </a>
+                
+                {% if next_lesson %}
+                <a href="/lesson/{{ next_lesson }}/" class="nav-btn next" id="next-lesson-btn">
+                    Урок {{ next_lesson }}
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% else %}
+                <a href="/lessons/" class="nav-btn next">
+                    <i class="fas fa-graduation-cap me-2"></i>
+                    Завершить курс
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Достижение -->
+    <div class="achievement-popup" id="achievement-popup">
+        <i class="fas fa-trophy" style="margin-right: 10px;"></i>
+        <span id="achievement-text">Задание выполнено!</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/xp.js"></script>
+    {{ lesson_progress|json_script:"server-progress-data" }}
+    <script>
+        // Состояние терминала
+        let terminalHistory = [];
+        let currentLesson = {{ lesson_id }};
+        let terminalPrompt = currentLesson === 9 ? 'sqlite> ' : 'astra_terminal@linuxrush:~$ ';
+        let completedTasks = {
+            task1: false,
+            task2: false,
+            task3: false,
+            task4: false,
+            task5: false
+        };
+        let taskCount = 5;
+        let virtualFileSystem = (function() {
+            // Файлы и папки появляются хронологически: сначала создаём, потом используем.
+            // В уроках 1-3 в домашней папке ещё нет «документы» — она создаётся в уроке 3.
+            // Урок 7 работает с «документы» и «корабль», созданными в уроках 2-3.
+            const files = {
+                '/home/космонавт': ['загрузки'],
+                '/home/космонавт/загрузки': []
+            };
+            if (currentLesson >= 7) {
+                files['/home/космонавт'].push('документы', 'корабль');
+                files['/home/космонавт/документы'] = ['отчёт.txt'];
+                files['/home/космонавт/корабль'] = [];
+            }
+            return {
+                'current_dir': '/home/космонавт',
+                'files': files
+            };
+        })();
+
+        // База данных команд для проверки
+        const commandValidators = {
+            1: {  // Урок 1: Знакомство с Astra Linux
+                '^(?:sudo\\s+)?uname(?:\\s+-\\S+)*$': 'task1',
+                '^(?:sudo\\s+)?whoami$': 'task2',
+                '^(?:sudo\\s+)?hostname$': 'task3',
+                '^(?:sudo\\s+)?uptime$': 'task4',
+                '^(?:sudo\\s+)?history(?:\\s+\\|\\s+\\w+)?$': 'task5'
+            },
+            2: {  // Урок 2: Терминал и команды
+                '^(?:sudo\\s+)?pwd$': 'task1',
+                '^(?:sudo\\s+)?ls\\s+-(?:la|al)$': 'task2',
+                '^(?:sudo\\s+)?mkdir\\s+корабль$': 'task3',
+                '^(?:sudo\\s+)?cd\\s+(?:\\./)?корабль$': 'task4',
+                '^(?:sudo\\s+)?echo\\s+["\']?привет["\']?$': 'task5'
+            },
+            3: {  // Урок 3: Файловая система
+                '^(?:sudo\\s+)?ls\\s+/$': 'task1',
+                '^(?:sudo\\s+)?mkdir\\s+документы$': 'task2',
+                '^(?:sudo\\s+)?touch\\s+["\']?отчет\\.txt["\']?$': 'task3',
+                '^(?:sudo\\s+)?cp\\s+отчет\\.txt\\s+(?:\\./)?документы/?$': 'task4',
+                '^(?:sudo\\s+)?find\\s+(?:\\.|\\./)\\s+-name\\s+["\']?отчет\\S*["\']?$': 'task5'
+            },
+            4: {  // Урок 4: Управление пакетами
+                '^(?:sudo\\s+)?apt\\s+update$': 'task1',
+                '^(?:sudo\\s+)?apt\\s+install(?:\\s+-\\S+)?\\s+vim$': 'task2',
+                '^(?:sudo\\s+)?apt\\s+upgrade$': 'task3',
+                '^(?:sudo\\s+)?apt\\s+search\\s+vim$': 'task4',
+                '^(?:sudo\\s+)?apt\\s+(?:remove|purge)\\s+vim$': 'task5'
+            },
+            5: {  // Урок 5: Пользователи и группы
+                '^(?:sudo\\s+)?whoami$': 'task1',
+                '^(?:sudo\\s+)?groupadd\\s+экипаж$': 'task2',
+                '^(?:sudo\\s+)?useradd\\s+пилот(?:\\s+-g\\s+экипаж)?$': 'task3',
+                '^(?:sudo\\s+)?passwd\\s+пилот$': 'task4',
+                '^(?:sudo\\s+)?id\\s+пилот$': 'task5'
+            },
+            6: {  // Урок 6: Сеть и безопасность
+                '^(?:sudo\\s+)?ip\\s+addr(?:ess)?$': 'task1',
+                '^(?:sudo\\s+)?ping\\s+-c\\s+4\\s+8\\.8\\.8\\.8$': 'task2',
+                '^(?:sudo\\s+)?wget\\s+(?:https?://)?site\\.ru/index\\.html$': 'task3',
+                '^(?:sudo\\s+)?ssh\\s+пилот@сервер$': 'task4',
+                '^(?:sudo\\s+)?ufw\\s+allow\\s+22$': 'task5'
+            },
+            7: {  // Урок 7: Графические оболочки
+                '^(?:sudo\\s+)?echo\\s+["\']?\\$display["\']?$': 'task1',
+                '^(?:sudo\\s+)?xdg-open\\s+(?:\\./)?документы$': 'task2',
+                '^(?:sudo\\s+)?firefox(?:\\s+&)?$': 'task3',
+                '^(?:sudo\\s+)?xrandr$': 'task4',
+                '^(?:sudo\\s+)?gnome-screenshot$': 'task5'
+            },
+            8: {  // Урок 8: Bash
+                '^(?:sudo\\s+)?touch\\s+mission\\.sh$': 'task1',
+                '^(?:sudo\\s+)?chmod\\s+\\+x\\s+mission\\.sh$': 'task2',
+                '^(?:sudo\\s+)?echo\\s+["\']?привет\\W+космос\\W*["\']?$': 'task3',
+                '^(?:sudo\\s+)?[a-zа-яё0-9_]+="[^"]+"$': 'task4',
+                '^(?:sudo\\s+)?read\\s+[\\wа-яёА-ЯЁ]+$': 'task5'
+            },
+            9: {  // Урок 9: SQLite
+                '^(?:sudo\\s+)?sqlite3\\s+space\\.db$': 'task1',
+                '^(?:sudo\\s+)?create\\s+table\\s+["\']?космонавты(?![\\wа-яё])': 'task2',
+                '^(?:sudo\\s+)?insert\\s+into\\s+["\']?космонавты(?![\\wа-яё])': 'task3',
+                '^(?:sudo\\s+)?select\\s+\\*\\s+from\\s+["\']?космонавты(?![\\wа-яё])': 'task4',
+                '^(?:sudo\\s+)?update\\s+["\']?космонавты(?![\\wа-яё])\\s+set\\s+[a-zа-яё_]+\\s*=': 'task5'
+            },
+            'default': {
+                '^(?:sudo\\s+)?ls(?:\\s+-la)?$': 'task1',
+                '^(?:sudo\\s+)?mkdir\\s+\\w+$': 'task2',
+                '^(?:sudo\\s+)?cd\\s+\\w+$': 'task3',
+                '^(?:sudo\\s+)?touch\\s+\\w+$': 'task4',
+                '^(?:sudo\\s+)?echo\\s+["\']?[^"\']+["\']?\\s*>\\s+\\w+$': 'task5'
+            }
+        };
+
+        // Ответы команд
+        const commandResponses = {
+'ls -la': function(args) {
+                let dir = virtualFileSystem.current_dir;
+                if (args[1]) {
+                    let d = String(args[1]).replace(/\/+$/, '');
+                    if (!d.startsWith('/')) d = dir + '/' + d;
+                    if (virtualFileSystem.files.hasOwnProperty(d)) dir = d;
+                }
+                const items = virtualFileSystem.files[dir] || [];
+                const lines = [
+                    'drwxr-xr-x 2 космонавт космонавт 4096 мар 15 10:30 .',
+                    'drwxr-xr-x 3 root root 4096 мар 15 10:29 ..'
+                ];
+                items.forEach(item => {
+                    const isDir = virtualFileSystem.files.hasOwnProperty(dir + '/' + item);
+                    lines.push(isDir
+                        ? `drwxr-xr-x 2 космонавт космонавт 4096 мар 15 10:30 ${item}`
+                        : `-rw-r--r-- 1 космонавт космонавт 0 мар 15 10:30 ${item}`);
+                });
+                return lines.join('\n');
+            },
+            'ls': function(args) {
+                let dir = args[1];
+                if (dir) {
+                    if (dir === '/') {
+                        const rootEntries = [];
+                        for (let key in virtualFileSystem.files) {
+                            const first = key.split('/')[1];
+                            if (first && !rootEntries.includes(first)) rootEntries.push(first);
+                        }
+                        return rootEntries.length ? rootEntries.join('  ') : 'Папка пуста';
+                    }
+                    dir = dir.replace(/\/+$/, '');
+                    if (!dir.startsWith('/')) dir = virtualFileSystem.current_dir + '/' + dir;
+                } else {
+                    dir = virtualFileSystem.current_dir;
+                }
+                const items = virtualFileSystem.files[dir] || [];
+                return items.length ? items.join('  ') : 'Папка пуста';
+            },
+            'uname -a': 'Linux astra-корабль 5.10.0-astra.1-amd64 #1 SMP x86_64 GNU/Linux',
+            'uname': 'Linux',
+            'whoami': 'космонавт',
+            'hostname': 'astra-корабль',
+            'uptime': ' 10:15:42 up 3 days,  2:05,  1 user,  load average: 0.08, 0.03, 0.01',
+            'history': '  1  ls\n  2  whoami\n  3  hostname\n  4  uname -a',
+            'pwd': function() {
+                return virtualFileSystem.current_dir;
+            },
+            'cd': function(args) {
+                const target = args[1];
+                if (!target || target === '~') {
+                    virtualFileSystem.current_dir = '/home/космонавт';
+                    return '✅ Переход в домашнюю папку';
+                }
+                if (target === '/') {
+                    virtualFileSystem.current_dir = '/';
+                    return '✅ Переход в корневую директорию';
+                }
+                if (target === '..') {
+                    virtualFileSystem.current_dir = virtualFileSystem.current_dir.replace(/\/[^/]*$/, '') || '/';
+                    return '✅ Переход на уровень выше';
+                }
+                const cleanTarget = target.startsWith('./') ? target.slice(2) : target;
+                const next = (cleanTarget.startsWith('/')
+                    ? cleanTarget
+                    : virtualFileSystem.current_dir + '/' + cleanTarget).replace(/\/+$/, '');
+                if (virtualFileSystem.files.hasOwnProperty(next)) {
+                    virtualFileSystem.current_dir = next;
+                    return `✅ Переход в '${next}'`;
+                }
+                return `❌ Директория не найдена: ${target}`;
+            },
+            'cp': function(args) {
+                const src = args[1];
+                const dst = args[2];
+                const currentDir = virtualFileSystem.current_dir;
+                const currentItems = virtualFileSystem.files[currentDir] || [];
+                const storedSrc = findInList(currentItems, src);
+                if (!storedSrc) {
+                    return `❌ Файл не найден: ${src}`;
+                }
+                const dstPath = (dst.startsWith('/') ? dst : currentDir + '/' + dst).replace(/\/+$/, '');
+                if (!virtualFileSystem.files.hasOwnProperty(dstPath)) {
+                    return `❌ Папка не найдена: ${dst}`;
+                }
+                if (!findInList(virtualFileSystem.files[dstPath], storedSrc)) {
+                    virtualFileSystem.files[dstPath].push(storedSrc);
+                }
+                return `✅ Файл '${src}' скопирован в '${dst}'`;
+            },
+            'mv': function(args) {
+                const src = args[1];
+                const dst = args[2];
+                const currentDir = virtualFileSystem.current_dir;
+                const currentItems = virtualFileSystem.files[currentDir] || [];
+                const storedSrc = findInList(currentItems, src);
+                if (!storedSrc) {
+                    return `❌ Файл не найден: ${src}`;
+                }
+                const dstPath = (dst.startsWith('/') ? dst : currentDir + '/' + dst).replace(/\/+$/, '');
+                if (virtualFileSystem.files.hasOwnProperty(dstPath)) {
+                    virtualFileSystem.files[currentDir] = currentItems.filter(i => i !== storedSrc);
+                    if (!findInList(virtualFileSystem.files[dstPath], storedSrc)) {
+                        virtualFileSystem.files[dstPath].push(storedSrc);
+                    }
+                    return `✅ '${src}' перемещён в '${dst}'`;
+                }
+                if (findInList(currentItems, dst)) {
+                    return `❌ Файл уже существует: ${dst}`;
+                }
+                virtualFileSystem.files[currentDir] = currentItems.map(i => i === storedSrc ? dst : i);
+                return `✅ '${src}' переименован в '${dst}'`;
+            },
+            'find': function(args) {
+                const pattern = (args[3] || args[2] || '').replace(/["']/g, '');
+                const terms = pattern.split('*').filter(Boolean).map(t => normalizeYo(t).toLowerCase());
+                const results = [];
+                for (let dir in virtualFileSystem.files) {
+                    if (!dir.startsWith(virtualFileSystem.current_dir)) continue;
+                    const items = virtualFileSystem.files[dir] || [];
+                    items.forEach(item => {
+                        const name = normalizeYo(item).toLowerCase();
+                        if (terms.every(term => name.includes(term))) {
+                            const sub = dir.slice(virtualFileSystem.current_dir.length);
+                            results.push('.' + sub + '/' + item);
+                        }
+                    });
+                }
+                return results.length ? '📁 найдено:\n' + results.join('\n') : '📁 Файлы не найдены';
+            },
+            'apt update': '✅ Список пакетов обновлён (получено 125 пакетов, установлено 12 новых)',
+            'apt upgrade': '✅ Система обновлена до актуальной версии (обновлено 8 пакетов)',
+            'apt search': function(args) {
+                return `🔍 Результаты поиска по '${args[args.length - 1]}':\n${args[args.length - 1]} - описание пакета из репозитория`;
+            },
+            'apt remove': function(args) {
+                return `✅ Пакет '${args[args.length - 1]}' удалён`;
+            },
+            'sudo': function(args, raw) {
+                const rest = (raw || args.slice(1).join(' ')).replace(/^sudo\s+/i, '').trim();
+                if (!rest) return '❌ Введи команду: sudo <команда>';
+                if (/^whoami$/i.test(rest)) return 'root';
+                return executeCommand(rest);
+            },
+            'groupadd': function(args) {
+                return `✅ Группа '${args[1]}' создана`;
+            },
+            'useradd': function(args) {
+                return `✅ Пользователь '${args[args.length - 1]}' создан и добавлен в группы`;
+            },
+            'id': function(args) {
+                return `uid=1001(${args[1]}) gid=1001(${args[1]}) группы=1001(${args[1]}),1002(экипаж)`;
+            },
+            'ip': function(args) {
+                return '1: lo: <LOOPBACK,UP> mtu 65536\n    inet 127.0.0.1/8\n2: eth0: <BROADCAST,MULTICAST,UP> mtu 1500\n    inet 192.168.1.42/24';
+            },
+            'ping': function(args) {
+                return 'PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.\n64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=12.3 ms\n✅ Связь установлена';
+            },
+            'wget': function(args) {
+                return `✅ Скачано: ${args[1]} -> index.html (2048 байт)`;
+            },
+            'ufw': function(args) {
+                return '✅ Правило добавлено. Статус брандмауэра: активен';
+            },
+            'xdg-open': function(args) {
+                return `✅ Открыто приложение по умолчанию для '${args[1]}'`;
+            },
+            'firefox': '🦊 Запущен браузер Firefox...',
+            'xrandr': 'Screen 0: minimum 320 x 200, current 1920 x 1080, maximum 8192 x 8192\n   1920x1080     60.00*+',
+            'gnome-screenshot': function() {
+                const d = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                return `✅ Скриншот сохранён: Скриншот от ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.png`;
+            },
+            'mkdir': function(args) {
+                const dirName = (args.slice(1).filter(a => !a.startsWith('-')).pop() || '').replace(/["']/g, '');
+                const currentDir = virtualFileSystem.current_dir;
+                if (!dirName) return '❌ Укажи имя папки: mkdir <имя>';
+                if (!virtualFileSystem.files[currentDir]) virtualFileSystem.files[currentDir] = [];
+                if (!findInList(virtualFileSystem.files[currentDir], dirName)) {
+                    virtualFileSystem.files[currentDir].push(dirName);
+                    virtualFileSystem.files[currentDir + '/' + dirName] = [];
+                }
+                return `✅ Папка '${dirName}' создана`;
+            },
+            'touch': function(args) {
+                const fileName = (args.slice(1).filter(a => !a.startsWith('-')).pop() || '').replace(/["']/g, '');
+                const currentDir = virtualFileSystem.current_dir;
+                if (!fileName) return '❌ Укажи имя файла: touch <имя>';
+                if (!virtualFileSystem.files[currentDir]) virtualFileSystem.files[currentDir] = [];
+                if (!findInList(virtualFileSystem.files[currentDir], fileName)) {
+                    virtualFileSystem.files[currentDir].push(fileName);
+                }
+                return `✅ Файл '${fileName}' создан`;
+            },
+            'echo': function(args) {
+                let text = args.slice(1).join(' ');
+                if (text.toUpperCase().includes('$DISPLAY')) {
+                    return ':0';
+                }
+                if (text.includes('>')) {
+                    let parts = text.split('>');
+                    let content = parts[0].replace(/["']/g, '').trim();
+                    let filename = parts[1].trim();
+                    const currentDir = virtualFileSystem.current_dir;
+                    if (!virtualFileSystem.files[currentDir]) virtualFileSystem.files[currentDir] = [];
+                    if (filename && !findInList(virtualFileSystem.files[currentDir], filename)) {
+                        virtualFileSystem.files[currentDir].push(filename);
+                    }
+                    return `✅ Текст записан в ${filename}`;
+                }
+                return text.replace(/["']/g, '');
+            },
+            'chmod +x': function(args) {
+                return `✅ Права на выполнение добавлены для ${args[2] || 'mission.sh'}`;
+            },
+            'sqlite3': function(args) {
+                return `✅ База данных ${args[1]} создана/открыта\nsqlite> `;
+            },
+            'CREATE TABLE': '✅ Таблица создана',
+            'INSERT INTO': '✅ Данные добавлены',
+            'SELECT': 'id | имя | должность\n1  | Иван | Капитан',
+            'UPDATE': '✅ Данные обновлены'
+        };
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const terminalInput = document.getElementById('terminal-input');
+            const terminalBody = document.getElementById('terminal-body');
+            
+            terminalInput.focus();
+            
+            terminalInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const value = terminalInput.value;
+                    if (pendingPrompt) {
+                        handlePendingInput(value);
+                    } else {
+                        const command = value.trim();
+                        if (command) {
+                            processCommand(command);
+                        }
+                    }
+                    terminalInput.value = '';
+                }
+            });
+
+            // Анимация появления элементов
+            const elements = document.querySelectorAll('.command-card, .chapter-card, .warning-card');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    if (!('IntersectionObserver' in window)) return;
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(30px)';
+                    
+                    const reveal = () => {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                        element.style.transition = 'all 0.6s ease';
+                    };
+                    
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                reveal();
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0 });
+                    
+                    observer.observe(element);
+                    setTimeout(reveal, 2000);
+                }, index * 100);
+            });
+
+            loadMissionProgress();
+            XpSystem.init();
+        });
+
+        // Обработка команд
+        function processCommand(command) {
+            const terminalBody = document.getElementById('terminal-body');
+            const prompt = document.createElement('div');
+            prompt.className = 'terminal-line';
+            prompt.innerHTML = `<span class="terminal-prompt">${terminalPrompt}</span> <span class="terminal-command">${command}</span>`;
+            
+            terminalBody.insertBefore(prompt, document.getElementById('terminal-input-line'));
+
+            // Интерактивные команды: запускаем диалог (passwd, read, apt install, ssh)
+            if (isInteractiveCommand(command)) {
+                startInteractiveFlow(command);
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+                return;
+            }
+
+            // Проверяем команду и получаем ответ
+            const response = executeCommand(command);
+            const matched = checkCommandForTask(command);
+            
+            let finalOutput = response;
+            let outputClass = response.startsWith('❌') ? 'terminal-error' : 'terminal-output';
+
+            if (!matched && !isMetaCommand(command) && response !== '') {
+                // Неверная команда: не показываем ответ (в т.ч. ложный «выполнено»),
+                // а выводим крупное заметное предупреждение
+                const wrongMsg = response.startsWith('❌')
+                    ? 'Команда не найдена. Введи "help" для списка команд.'
+                    : 'Команда не подходит для текущего задания. Вернись к содержанию урока и попробуй ещё раз.';
+                finalOutput = `<i class="fas fa-exclamation-triangle"></i><span>${wrongMsg}</span>`;
+                outputClass = 'terminal-wrong';
+            }
+            
+            const output = document.createElement('div');
+            output.className = outputClass;
+            output.innerHTML = finalOutput;
+            terminalBody.insertBefore(output, document.getElementById('terminal-input-line'));
+
+            // Прокручиваем вниз
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        // Служебные команды, которые не являются ответом на задание
+        function isMetaCommand(command) {
+            const meta = ['help', 'clear', 'reset', '.help', '.tables', '.schema', '.quit', '.exit', '.headers', '.mode'];
+            const cmd = command.trim().toLowerCase();
+            return meta.includes(cmd);
+        }
+
+        // Выполнение команды
+        function executeCommand(command) {
+            command = command.trim();
+            
+            // Приветствие
+            if (command === 'help') {
+                if (currentLesson === 9) {
+                    return 'Доступные команды: sqlite3, CREATE TABLE, INSERT INTO, SELECT, UPDATE, DELETE, .tables, help, clear, reset';
+                }
+                return 'Доступные команды: ls, cd, mkdir, touch, echo, chmod, sqlite3, CREATE TABLE, INSERT INTO, SELECT, UPDATE, reset';
+            }
+            
+            if (command === 'clear') {
+                clearTerminal();
+                return '';
+            }
+
+            // Проверяем специальные команды (регистронезависимо)
+            const found = lookupResponse(command);
+            if (found !== null) return found;
+
+            // Установка переменной (урок 8)
+            if (/^[a-zа-яё0-9_]+\s*=/.test(command)) {
+                return `✅ Переменная установлена: ${command}`;
+            }
+
+            // Если команда не найдена, пробуем сократить до базовой (touch/mkdir/chmod).
+            // Важно: сокращаем только если команда реально стала короче,
+            // иначе (например, `chmod 777`) получится бесконечная рекурсия.
+            const firstWord = command.split(/\s+/)[0] || '';
+            if ((firstWord === 'touch' || firstWord === 'mkdir' || firstWord === 'chmod') && command.includes(' ')) {
+                const reduced = command.replace(/\s+.*$/, '');
+                if (reduced !== command) {
+                    return executeCommand(reduced);
+                }
+            }
+
+            return `❌ Команда не найдена: ${command}. Введите 'help' для списка команд.`;
+        }
+
+        // Поиск ответа по списку команд
+        function lookupResponse(command) {
+            const lowerCommand = command.toLowerCase();
+            for (let key in commandResponses) {
+                if (lowerCommand.startsWith(key.toLowerCase())) {
+                    if (typeof commandResponses[key] === 'function') {
+                        return commandResponses[key](command.split(' '), command);
+                    }
+                    return commandResponses[key];
+                }
+            }
+            return null;
+        }
+
+        // ─── Интерактивные команды (passwd, read, apt install, ssh) ───
+        let pendingPrompt = null;   // состояние ожидания ввода
+        let pendingContext = {};    // контекст текущего интерактивного процесса
+
+        function maskInput(on) {
+            const input = document.getElementById('terminal-input');
+            if (input) input.type = on ? 'password' : 'text';
+        }
+
+        function printTerminalOutput(html, cls) {
+            const terminalBody = document.getElementById('terminal-body');
+            const out = document.createElement('div');
+            out.className = cls || 'terminal-output';
+            out.innerHTML = html;
+            terminalBody.insertBefore(out, document.getElementById('terminal-input-line'));
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        function extractLastArg(command) {
+            const parts = command.trim().split(/\s+/);
+            return parts[parts.length - 1] || '';
+        }
+
+        function isInteractiveCommand(command) {
+            const c = command.trim().toLowerCase();
+            return /^(?:sudo\s+)?passwd(?:\s+\S+)?$/.test(c)
+                || /^(?:sudo\s+)?read(?:\s+\S+)?$/.test(c)
+                || /^(?:sudo\s+)?apt(?:-get)?\s+install\s+\S+/.test(c)
+                || /^(?:sudo\s+)?ssh\s+\S+/.test(c);
+        }
+
+        function aptInstallLog(pkg) {
+            return 'Чтение списков пакетов... Готово<br>' +
+                'Построение дерева зависимостей... Готово<br>' +
+                'Чтение информации о состоянии... Готово<br>' +
+                'Будут установлены следующие новые пакеты:<br>' +
+                '&nbsp;&nbsp;' + pkg + '<br>' +
+                '0 обновлено, 1 новых установок, 0 удалено и 0 не обновлено.<br>' +
+                'Нужно скачать 0 B архивов.<br>' +
+                'После данной операции объём занятого дискового пространства возрастёт на 2956 kB.';
+        }
+
+        function aptInstallComplete(pkg) {
+            return 'Получение:1 https://mirror.astra.ru/astra 1.7 main ' + pkg + ' [2,9 MB]<br>' +
+                'Извлечение ' + pkg + ' (2,9 MB)...<br>' +
+                'Настраивается пакет ' + pkg + '...<br>' +
+                'Обрабатываются триггеры для man-db (2.9.1-1)...';
+        }
+
+        function startInteractiveFlow(command) {
+            const lower = command.trim().toLowerCase();
+
+            if (/^(?:sudo\s+)?passwd/.test(lower)) {
+                pendingContext = { kind: 'passwd', command: command };
+                pendingPrompt = 'passwd_new';
+                printTerminalOutput('Changing password for user.<br>New password:', 'terminal-output');
+                maskInput(true);
+                return;
+            }
+
+            if (/^(?:sudo\s+)?read/.test(lower)) {
+                pendingContext = { kind: 'read', command: command };
+                pendingPrompt = 'read';
+                printTerminalOutput('Введите значение для переменной:', 'terminal-output');
+                return;
+            }
+
+            if (/^(?:sudo\s+)?apt(?:-get)?\s+install/.test(lower)) {
+                const pkg = extractLastArg(command);
+                if (/\s-{1,2}y(?:es)?(?:\s|$)/i.test(command)) {
+                    printTerminalOutput(aptInstallLog(pkg) + '<br><br>' + aptInstallComplete(pkg), 'terminal-output');
+                    checkCommandForTask(command);
+                    return;
+                }
+                pendingContext = { kind: 'apt', command: command, pkg: pkg };
+                pendingPrompt = 'apt_confirm';
+                printTerminalOutput(aptInstallLog(pkg), 'terminal-output');
+                printTerminalOutput('Хотите продолжить? [Д/н]', 'terminal-output');
+                return;
+            }
+
+            if (/^(?:sudo\s+)?ssh/.test(lower)) {
+                pendingContext = { kind: 'ssh', command: command };
+                pendingPrompt = 'ssh_confirm';
+                printTerminalOutput('Подлинность хоста «сервер» не может быть установлена.<br>' +
+                    'Are you sure you want to continue connecting (yes/no/[fingerprint])?', 'terminal-output');
+                return;
+            }
+        }
+
+        function handlePendingInput(value) {
+            const ctx = pendingContext;
+            switch (pendingPrompt) {
+                case 'passwd_new':
+                    ctx.newPass = value;
+                    pendingPrompt = 'passwd_retype';
+                    printTerminalOutput('Retype new password:', 'terminal-output');
+                    break;
+                case 'passwd_retype':
+                    maskInput(false);
+                    if (value && value === ctx.newPass) {
+                        pendingPrompt = null;
+                        pendingContext = {};
+                        printTerminalOutput('passwd: password updated successfully', 'terminal-output');
+                        checkCommandForTask(ctx.command);
+                    } else {
+                        pendingPrompt = null;
+                        pendingContext = {};
+                        printTerminalOutput('Sorry, passwords do not match.<br>passwd: password unchanged', 'terminal-error');
+                    }
+                    break;
+                case 'read':
+                    pendingPrompt = null;
+                    pendingContext = {};
+                    printTerminalOutput('Введено: ' + value, 'terminal-output');
+                    checkCommandForTask(ctx.command);
+                    break;
+                case 'apt_confirm': {
+                    const a = value.trim().toLowerCase();
+                    if (a === '' || a === 'д' || a === 'y') {
+                        pendingPrompt = null;
+                        pendingContext = {};
+                        printTerminalOutput(aptInstallComplete(ctx.pkg), 'terminal-output');
+                        checkCommandForTask(ctx.command);
+                    } else if (a === 'н' || a === 'n') {
+                        pendingPrompt = null;
+                        pendingContext = {};
+                        printTerminalOutput('Abort.', 'terminal-error');
+                    } else {
+                        printTerminalOutput('Допустимые ответы: д/н (y/n). Хотите продолжить? [Д/н]', 'terminal-output');
+                    }
+                    break;
+                }
+                case 'ssh_confirm': {
+                    const b = value.trim().toLowerCase();
+                    if (b === 'yes') {
+                        pendingPrompt = 'ssh_pass';
+                        printTerminalOutput('Предупреждение: навсегда добавлен «сервер» в список известных хостов.<br>пилот@сервер\'s password:', 'terminal-output');
+                        maskInput(true);
+                    } else if (b === 'no') {
+                        pendingPrompt = null;
+                        pendingContext = {};
+                        printTerminalOutput('Подключение закрыто.', 'terminal-error');
+                    } else {
+                        printTerminalOutput('Please type \'yes\' or \'no\':', 'terminal-output');
+                    }
+                    break;
+                }
+                case 'ssh_pass':
+                    maskInput(false);
+                    pendingPrompt = null;
+                    pendingContext = {};
+                    printTerminalOutput('Welcome to Astra Linux 1.7 (GNU/Linux 5.15.0-91-generic x86_64)<br>пилот@сервер:~$', 'terminal-output');
+                    checkCommandForTask(ctx.command);
+                    break;
+            }
+        }
+
+        // Буквы «ё» и «е» считаем равными: пользователь может вводить любой вариант
+        function normalizeYo(str) {
+            return str.replace(/ё/g, 'е').replace(/Ё/g, 'е');
+        }
+
+        function eqYo(a, b) {
+            return normalizeYo(String(a)).toLowerCase() === normalizeYo(String(b)).toLowerCase();
+        }
+
+        function findInList(list, name) {
+            const norm = normalizeYo(name).toLowerCase();
+            for (let i = 0; i < list.length; i++) {
+                if (normalizeYo(list[i]).toLowerCase() === norm) return list[i];
+            }
+            return null;
+        }
+
+        // Проверка команды на соответствие заданию
+        function checkCommandForTask(command) {
+            command = normalizeYo(command.trim().toLowerCase());
+            
+            let validators = commandValidators[currentLesson] || commandValidators['default'];
+            
+            for (let pattern in validators) {
+                let regex = new RegExp(normalizeYo(pattern), 'i');
+                if (regex.test(command)) {
+                    let taskId = validators[pattern];
+                    if (!completedTasks[taskId]) {
+                        completeTask(taskId);
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Выполнение задания
+        function completeTask(taskId) {
+            if (completedTasks[taskId]) return;
+            
+            completedTasks[taskId] = true;
+            
+            // Обновляем UI
+            const taskElement = document.getElementById(taskId);
+            if (taskElement) {
+                taskElement.classList.add('completed');
+                taskElement.innerHTML = taskElement.innerHTML.replace('far fa-circle', 'fas fa-check-circle');
+            }
+            
+            // Показываем достижение
+            showAchievement(`✅ Задание выполнено!`);
+            
+            // Обновляем прогресс
+            updateMissionProgress();
+            
+            // Сохраняем прогресс
+            saveMissionProgress();
+            
+            // Показываем очки и проверяем достижения
+            XpSystem.showXpGain(10);
+            XpSystem.onProgressChange();
+            
+            // Проверяем, все ли задания выполнены
+            checkAllTasksCompleted();
+        }
+
+        // Обновление прогресса миссии
+        function updateMissionProgress() {
+            let completed = 0;
+            for (let task in completedTasks) {
+                if (completedTasks[task]) completed++;
+            }
+            
+            let progress = Math.round((completed / taskCount) * 100);
+            document.getElementById('mission-progress-bar').style.width = progress + '%';
+            document.getElementById('mission-progress-text').innerHTML = progress + '%';
+        }
+
+        // Проверка всех заданий
+        function checkAllTasksCompleted() {
+            let allCompleted = true;
+            for (let task in completedTasks) {
+                if (!completedTasks[task]) {
+                    allCompleted = false;
+                    break;
+                }
+            }
+            
+            if (allCompleted) {
+                showAchievement('🎉 Миссия выполнена! Урок пройден!');
+                
+                // Бонус за полностью пройденный урок
+                XpSystem.showXpGain(50);
+                XpSystem.onProgressChange();
+                
+                // Активируем кнопку следующего урока
+                const nextBtn = document.getElementById('next-lesson-btn');
+                if (nextBtn) {
+                    nextBtn.style.animation = 'pulse 1s infinite';
+                }
+            }
+        }
+
+        // Сброс миссии
+        function resetMission() {
+            for (let task in completedTasks) {
+                completedTasks[task] = false;
+            }
+            
+            // Сбрасываем UI
+            const tasks = document.querySelectorAll('.mission-task');
+            tasks.forEach(task => {
+                task.classList.remove('completed');
+                task.innerHTML = task.innerHTML.replace('fas fa-check-circle', 'far fa-circle');
+            });
+            
+            // Сбрасываем прогресс
+            updateMissionProgress();
+            
+            // Прерываем незавершённые интерактивные процессы (passwd, ssh, read, apt)
+            pendingPrompt = null;
+            pendingContext = {};
+            maskInput(false);
+            
+            // Очищаем историю терминала
+            clearTerminal();
+            
+            // Сохраняем сброс и в localStorage, и на сервере
+            saveMissionProgress();
+            
+            showAchievement('🔄 Миссия сброшена');
+        }
+
+        // Очистка терминала
+        function clearTerminal() {
+            const terminalBody = document.getElementById('terminal-body');
+            const inputLine = document.getElementById('terminal-input-line');
+            
+            // Оставляем только приветствие и строку ввода
+            let welcome = '';
+            if (currentLesson === 9) {
+                welcome = `
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@linuxrush:~$</span>
+                        <span class="terminal-command">sqlite3 space.db</span>
+                    </div>
+                    <div class="terminal-line terminal-output">SQLite version 3.40.1 2022-12-28 14:03:47</div>
+                    <div class="terminal-line terminal-output">Enter ".help" for usage hints.</div>
+                    <div class="terminal-line terminal-output">✅ Терминал очищен. Продолжай вводить SQL-команды!</div>
+                `;
+            } else {
+                welcome = `
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">astra_terminal@linuxrush:~$</span>
+                        <span class="terminal-command">echo "Запуск урока ${currentLesson}..."</span>
+                    </div>
+                    <div class="terminal-line terminal-output">Запуск урока ${currentLesson}...</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">astra_terminal@linuxrush:~$</span>
+                        <span class="terminal-command">welcome --mission "Урок ${currentLesson}"</span>
+                    </div>
+                    <div class="terminal-line terminal-output">
+                        🚀 Добро пожаловать на урок ${currentLesson}!<br>
+                        ✅ Терминал очищен. Начинай заново!
+                    </div>
+                `;
+            }
+            terminalBody.innerHTML = welcome;
+            terminalBody.appendChild(inputLine);
+        }
+
+        // Показ достижения
+        function showAchievement(text) {
+            const popup = document.getElementById('achievement-popup');
+            const achievementText = document.getElementById('achievement-text');
+            achievementText.textContent = text;
+            popup.style.display = 'flex';
+            
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 3000);
+        }
+
+        // Сохранение прогресса
+        function saveMissionProgress() {
+            localStorage.setItem(`lesson_${currentLesson}_progress`, JSON.stringify(completedTasks));
+            // Дублируем прогресс на сервере, чтобы он сохранялся между устройствами.
+            // Если запрос не удался — ничего страшного, localStorage продолжит работать.
+            try {
+                const cookieMatch = document.cookie.match(/csrftoken=([^;]+)/);
+                if (!cookieMatch) return;
+                fetch('/lesson/' + currentLesson + '/progress/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': decodeURIComponent(cookieMatch[1])
+                    },
+                    body: JSON.stringify({ tasks: completedTasks })
+                }).catch(function () {});
+            } catch (e) {}
+        }
+
+        // Загрузка прогресса: сначала из localStorage, затем — с сервера
+        function loadMissionProgress() {
+            let source = null;
+            const saved = localStorage.getItem(`lesson_${currentLesson}_progress`);
+            if (saved) {
+                try { source = JSON.parse(saved); } catch (e) { source = null; }
+            }
+            if (!source) {
+                const serverData = document.getElementById('server-progress-data');
+                if (serverData) {
+                    try { source = JSON.parse(serverData.textContent); } catch (e) { source = null; }
+                }
+            }
+            if (source) {
+                completedTasks = Object.assign({}, completedTasks, source);
+                for (let task in completedTasks) {
+                    if (completedTasks[task]) {
+                        const taskElement = document.getElementById(task);
+                        if (taskElement) {
+                            taskElement.classList.add('completed');
+                            taskElement.innerHTML = taskElement.innerHTML.replace('far fa-circle', 'fas fa-check-circle');
+                        }
+                    }
+                }
+                updateMissionProgress();
+            }
+        }
+
+        // Фокус на терминал при клике
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('a, button, input, textarea, select')) return;
+            document.getElementById('terminal-input').focus({ preventScroll: true });
+        });
+    </script>
+</body>
+</html>

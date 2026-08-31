@@ -1,0 +1,133 @@
+<div style="background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.3); border-radius: 15px; padding: 1.5rem; margin: 0 0 1.5rem;">
+    <h4 style="color: var(--star); margin: 0 0 0.75rem;">🎯 Цель урока</h4>
+    <p style="color: rgba(255,255,255,0.9); margin: 0;">Терминал — это «пульт управления» кораблём: окно, в которое вводятся команды. Сегодня ты научишься по нему «ходить»: узнавать, <strong>где ты сейчас находишься</strong>, смотреть, <strong>что лежит рядом</strong>, <strong>создавать свои папки</strong> и <strong>переходить между ними</strong>. После этого урока ты сможешь уверенно «ориентироваться» в системе, не пользуясь мышкой.</p>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 1.5rem;">💬 Простым языком: что такое терминал</h4>
+<p>У компьютера обычно есть «мышиный» интерфейс: рабочий стол, значки, папки, которые ты открываешь двойным кликом. Но у него есть и второй способ общения — <strong>терминал</strong>. Это окно, куда ты вводишь <strong>команды</strong> (короткие текстовые приказы) и нажимаешь Enter, а система отвечает текстом.</p>
+<p>Зачем это нужно, если есть мышь? Дело в том, что через терминал можно делать всё, и часто <strong>быстрее и точнее</strong>, чем мышкой. Например, скопировать 1000 файлов одной командой, или настроить систему так, как в графическом меню просто нет кнопки. Настоящие администраторы Linux большую часть работы делают именно в терминале. А ещё терминал нужен, когда графический интерфейс «сломался» — например, на сервере, у которого вообще нет экрана.</p>
+
+<div style="background: linear-gradient(145deg, #0a0a1f, #14142a); padding: 1.5rem; border-radius: 20px; margin: 1.5rem 0; border: 1px solid rgba(0,242,254,0.3);">
+    <h5 style="color: var(--comet); margin: 0 0 0.75rem;">🖥️ Как открыть терминал в Astra Linux</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li><strong>Самый быстрый способ:</strong> нажми одновременно <code>Ctrl + Alt + T</code>.</li>
+        <li><strong>Через меню:</strong> открой меню приложений и найди «Терминал» (или «Консоль»).</li>
+        <li><strong>Правый клик:</strong> кликни правой кнопкой мыши по рабочему столу и выбери «Открыть терминал».</li>
+    </ul>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🗂️ Словарик: термины урока</h4>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 1rem 0;">
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Директория</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Так в Linux называют <strong>папку</strong>. Просто непривычное слово для того же самого понятия. Папка — это «ящик», куда складывают файлы.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Приглашение командной строки</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Строка перед местом ввода, например <code>космонавт@корабль:~$</code>. Она показывает: кто ты, на каком компьютере и где сейчас находишься. Знак <code>$</code> означает «жду команду».</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Флаг (опция)</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Дополнительная «настройка» команды, которая пишется через дефис: <code>-la</code>, <code>-a</code>. Это как сказать «сделай команду, и ещё покажи подробнее».</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Аргумент</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Объект, над которым работает команда. В команде <code>mkdir корабль</code> аргумент — <code>корабль</code>: «создай папку <em>корабль</em>».</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Путь</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);;">«Адрес» папки или файла в системе. Например, <code>/home/космонавт</code> — это путь: папка «космонавт» внутри папки «home».</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.1);">
+        <h6 style="color: var(--star); margin: 0 0 0.4rem;">Домашняя папка (~)</h6>
+        <p style="margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.85);">Личная папка пользователя, обычно <code>/home/имя</code>. Символ <code>~</code> — её короткое обозначение. Это твоя «каюта», куда никто кроме тебя (и root) заходить не должен.</p>
+    </div>
+</div>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🧭 Главное правило: команда + флаги + аргументы</h4>
+<div class="command-example" style="background: #0a0a0a; padding: 15px; border-radius: 10px;">
+    <span style="color: #00ff9d;">космонавт@корабль:~$</span> команда -опция аргумент
+</div>
+<ul style="margin-top: 1rem;">
+    <li><strong>команда</strong> — что делаем (например, <code>ls</code> — «покажи список»).</li>
+    <li><strong>-опция</strong> — как делаем (например, <code>-la</code> — «подробно и со скрытыми»).</li>
+    <li><strong>аргумент</strong> — с чем делаем (например, <code>корабль</code> — «с папкой корабль»).</li>
+</ul>
+<p>Флаги и аргументы не обязательны: многие команды можно просто написать одним словом. Части не обязательно все указывать.</p>
+
+<h4 style="color: var(--comet); margin-top: 2rem;">🚀 Команды для миссии</h4>
+<p>В практическом задании тебе понадобятся ровно эти 5 команд. Разберись, что делает каждая, — и задание покажется лёгким:</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1.5rem 0;">
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">pwd — «где я?»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Расшифровывается как <em>print working directory</em> — «покажи рабочую папку». Выводит полный путь к папке, в которой ты сейчас находишься.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>pwd</code> — например, выведет <code>/home/космонавт</code>
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: #00ff9d; margin: 0 0 0.5rem;">ls — «что здесь лежит?»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Показывает список файлов и папок в текущей директории. Флаг <code>-la</code> делает список подробным (размеры, даты, права) и показывает скрытые файлы.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>ls</code> — просто список<br>
+            <code>ls -la</code> — подробный список со скрытыми
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">mkdir — «создай папку»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">От <em>make directory</em> — «сделать директорию». Создаёт новую пустую папку с указанным именем.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>mkdir корабль</code> — создать папку «корабль»<br>
+            <code>mkdir -p a/b/c</code> — создать цепочку папок сразу
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--comet); margin: 0 0 0.5rem;">cd — «перейди в папку»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">От <em>change directory</em> — «сменить директорию». Переводит тебя внутрь другой папки. После <code>cd корабль</code> твоё местоположение изменится.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>cd корабль</code> — зайти в папку «корабль»<br>
+            <code>cd ..</code> — подняться на уровень выше<br>
+            <code>cd ~</code> — вернуться в домашнюю папку
+        </div>
+    </div>
+    <div style="background: #0f0f1a; padding: 1.5rem; border-radius: 15px;">
+        <h5 style="color: var(--star); margin: 0 0 0.5rem;">echo — «скажи текст»</h5>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">Просто выводит на экран то, что написано после неё. Звучит просто, но это основа: так скрипты сообщают пользователю информацию.</p>
+        <div class="command-example" style="background: #0a0a0a; border-radius: 10px; padding: 10px; font-size: 0.9rem;">
+            <code>echo привет</code> — выведет «привет»
+        </div>
+    </div>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin: 1.5rem 0;">
+    <h5 style="color: var(--star); margin: 0 0 0.5rem;"><i class="fas fa-exclamation-triangle"></i> ВАЖНО!</h5>
+    <p style="margin: 0;">Никогда не набирай команду <code>rm -rf /</code> — это «самоуничтожение корабля». Она удаляет всю файловую систему без возможности восстановления. Таких «красных кнопок» в Linux немного, но эта — самая опасная.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-lightbulb"></i> Космический совет</h5>
+    <p style="margin: 0;">Пользуйся <strong>автодополнением</strong>: начни набирать команду или имя папки и нажми <code>Tab</code> — система допишет за тебя. А клавишами <code>↑</code> и <code>↓</code> можно листать ранее введённые команды и не печатать их заново.</p>
+</div>
+
+<div style="background: rgba(0, 242, 254, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--comet); margin: 0 0 0.5rem;"><i class="fas fa-info-circle"></i> Итоги урока</h5>
+    <ul style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Терминал — окно для текстовых команд, «пульт управления» системой.</li>
+        <li>Команда может состоять из самого слова + флаги + аргументы.</li>
+        <li><code>pwd</code> показывает, где ты; <code>ls</code> — что рядом; <code>cd</code> — куда перейти; <code>mkdir</code> — как создать папку.</li>
+        <li>Команды можно дописывать через <code>Tab</code>, а историю листать стрелками.</li>
+    </ul>
+</div>
+
+<div style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+    <h5 style="color: var(--star); margin: 0 0 0.75rem;"><i class="fas fa-question-circle"></i> Проверь себя</h5>
+    <ol style="margin: 0; color: rgba(255,255,255,0.9);">
+        <li>Что такое терминал и зачем он нужен?</li>
+        <li>Что означают части команды <code>ls -la</code>?</li>
+        <li>Какая команда показывает, где ты сейчас находишься?</li>
+        <li>Как создать папку и перейти в неё?</li>
+        <li>Зачем нужен флаг <code>-la</code> у команды <code>ls</code>?</li>
+    </ol>
+</div>

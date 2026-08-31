@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технопарк РТУ МИРЭА | Инновации и образование</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050814;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-blue: #0070f3;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #8a2be2;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-blobs {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: #050814;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            opacity: 0.6;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+        .blob-1 { width: 400px; height: 400px; background: var(--accent-blue); top: -10%; left: -10%; }
+        .blob-2 { width: 300px; height: 300px; background: var(--accent-purple); bottom: -10%; right: -5%; animation-delay: -5s; }
+        .blob-3 { width: 350px; height: 350px; background: var(--accent-cyan); top: 40%; left: 40%; opacity: 0.3; animation-duration: 15s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 8, 20, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--accent-cyan); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-cyan); }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero-badge {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: clamp(16px, 2vw, 22px);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: 0.3s;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 112, 243, 0.4);
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 240, 255, 0.6);
+        }
+
+        .features {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 45px;
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+        .section-title span { color: var(--accent-cyan); }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .glass-card i {
+            font-size: 40px;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+        .glass-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        .glass-card p { color: var(--text-muted); line-height: 1.6; }
+
+        .courses-section {
+            padding: 100px 5% 150px;
+            background: linear-gradient(to top, #02040a, transparent);
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: rgba(10, 15, 30, 0.6);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .course-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+        }
+        
+        .card-astra { box-shadow: 0 20px 50px rgba(0, 112, 243, 0.1); }
+        .card-astra::before { background: linear-gradient(90deg, #0070f3, #00f0ff); }
+        .card-astra:hover { box-shadow: 0 20px 60px rgba(0, 112, 243, 0.3); transform: translateY(-5px); }
+        .card-astra .course-icon { background: rgba(0, 112, 243, 0.2); color: #00f0ff; }
+
+        .card-eng { box-shadow: 0 20px 50px rgba(138, 43, 226, 0.1); }
+        .card-eng::before { background: linear-gradient(90deg, #8a2be2, #ff00ff); }
+        .card-eng:hover { box-shadow: 0 20px 60px rgba(138, 43, 226, 0.3); transform: translateY(-5px); }
+        .card-eng .course-icon { background: rgba(138, 43, 226, 0.2); color: #ff55ff; }
+
+        .course-icon {
+            width: 70px; height: 70px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .course-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .course-desc { color: var(--text-muted); margin-bottom: 40px; line-height: 1.6; font-size: 16px; }
+
+        .btn-course {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 30px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.3s;
+            width: 100%;
+        }
+        
+        .btn-astra {
+            background: rgba(0, 112, 243, 0.1);
+            color: #00f0ff;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+        .btn-astra:hover { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+
+        .btn-eng {
+            background: rgba(138, 43, 226, 0.1);
+            color: #ff55ff;
+            border: 1px solid rgba(255, 85, 255, 0.3);
+        }
+        .btn-eng:hover { background: var(--accent-purple); color: white; border-color: var(--accent-purple); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .courses-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 32px; }
+            .course-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav data-aos="fade-down">
+        <a href="#" class="logo"><i class="fa-solid fa-microchip"></i> Технопарк <span>РТУ МИРЭА</span></a>
+        <div class="nav-links">
+            <a href="#about">О нас</a>
+            <a href="#courses">Курсы</a>
+            <a href="http://127.0.0.1:8000">LinuxRush</a>
+            <a href="http://127.0.0.1:8000">TechFluency</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge" data-aos="fade-up">Инновационный кластер</div>
+        <h1 data-aos="fade-up" data-aos-delay="100">Создаем технологии<br>завтрашнего дня</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Пространство для развития стартапов, проведения R&D исследований и подготовки высококвалифицированных ИТ-кадров.</p>
+        <a href="#courses" class="btn-primary" data-aos="fade-up" data-aos-delay="300">Смотреть курсы <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></a>
+    </section>
+
+    <section id="about" class="features">
+        <h2 class="section-title" data-aos="fade-up">Почему <span>Технопарк?</span></h2>
+        <div class="grid-3">
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="0">
+                <i class="fa-solid fa-rocket"></i>
+                <h3>Стартап-инкубатор</h3>
+                <p>Поддерживаем студенческие инициативы: от идеи до прототипа и привлечения первых инвестиций.</p>
+            </div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="150">
+                <i class="fa-solid fa-flask"></i>
+                <h3>Передовые R&D</h3>
+                <p>Оснащенные лаборатории для разработки в области кибербезопасности, ИИ и микроэлектроники.</p>
+            </div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>ИТ-Образование</h3>
+                <p>Практические курсы от ведущих компаний-резидентов для получения востребованных навыков.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="courses-section">
+        <h2 class="section-title" data-aos="fade-up">Образовательные <span>программы</span></h2>
+        
+        <div class="courses-grid">
+            <div class="course-card card-astra" data-aos="fade-right">
+                <div>
+                    <div class="course-icon"><i class="fa-brands fa-linux"></i></div>
+                    <h3 class="course-title">LinuxRush: Astra Linux</h3>
+                    <p class="course-desc">Космическое приключение в мир Astra Linux с эскадрой из четырёх уток-первопроходцев. Изучайте через интерактивные комиксы с автоматической проверкой знаний ИИ!</p>
+                </div>
+                <a href="http://127.0.0.1:8000" class="btn-course btn-astra">
+                    Записаться на курс <i class="fa-solid fa-shield-halved"></i>
+                </a>
+            </div>
+
+            <div class="course-card card-eng" data-aos="fade-left">
+                <div>
+                    <div class="course-icon"><i class="fa-solid fa-language"></i></div>
+                    <h3 class="course-title">TechFluency: Технический английский</h3>
+                    <p class="course-desc">Бесплатный курс для ИТ-специалистов. Научитесь свободно читать документацию, писать чистый код с правильным неймингом и проходить интервью в международные компании.</p>
+                </div>
+                <a href="http://127.0.0.1:8000" class="btn-course btn-eng">
+                    Записаться на курс <i class="fa-solid fa-globe"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>
